@@ -155,48 +155,56 @@ export default function ResultsClient({ contractId }: ResultsClientProps) {
           <div className="lg:col-span-5 flex flex-col h-full overflow-y-auto pr-1 space-y-4">
             {/* Filter Tabs */}
             <div className="flex items-center justify-between border-b border-slate-200 pb-2">
-              <div className="flex items-center gap-1.5 flex-wrap">
+              <div className="flex items-center gap-1.5 flex-wrap" role="tablist" aria-label="Filter fields by verification status">
                 <button
+                  role="tab"
+                  aria-selected={statusFilter === 'all'}
                   onClick={() => setStatusFilter('all')}
-                  className={`px-2.5 py-1 text-xs font-semibold rounded-md transition ${
+                  className={`px-2.5 py-1 text-xs font-semibold rounded-md transition focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0F766E] ${
                     statusFilter === 'all'
                       ? 'bg-[#0F172A] text-white'
-                      : 'text-slate-600 hover:bg-slate-200'
+                      : 'text-slate-700 hover:bg-slate-200'
                   }`}
                 >
                   All ({fieldList.length})
                 </button>
                 <button
+                  role="tab"
+                  aria-selected={statusFilter === 'verified'}
                   onClick={() => setStatusFilter('verified')}
-                  className={`flex items-center gap-1 px-2.5 py-1 text-xs font-semibold rounded-md transition ${
+                  className={`flex items-center gap-1 px-2.5 py-1 text-xs font-semibold rounded-md transition focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0F766E] ${
                     statusFilter === 'verified'
-                      ? 'bg-[#0D9488] text-white'
-                      : 'text-[#0D9488] hover:bg-teal-50'
+                      ? 'bg-[#0F766E] text-white'
+                      : 'text-[#0F766E] hover:bg-teal-50'
                   }`}
                 >
-                  <CheckCircle2 className="h-3 w-3" />
+                  <CheckCircle2 className="h-3 w-3" aria-hidden="true" />
                   Verified ({result.summary.verified_count})
                 </button>
                 <button
+                  role="tab"
+                  aria-selected={statusFilter === 'needs_review'}
                   onClick={() => setStatusFilter('needs_review')}
-                  className={`flex items-center gap-1 px-2.5 py-1 text-xs font-semibold rounded-md transition ${
+                  className={`flex items-center gap-1 px-2.5 py-1 text-xs font-semibold rounded-md transition focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0F766E] ${
                     statusFilter === 'needs_review'
-                      ? 'bg-[#D97706] text-white'
-                      : 'text-[#D97706] hover:bg-amber-50'
+                      ? 'bg-amber-700 text-white'
+                      : 'text-amber-800 hover:bg-amber-50'
                   }`}
                 >
-                  <AlertTriangle className="h-3 w-3" />
+                  <AlertTriangle className="h-3 w-3" aria-hidden="true" />
                   Review ({result.summary.needs_review_count})
                 </button>
                 <button
+                  role="tab"
+                  aria-selected={statusFilter === 'not_found'}
                   onClick={() => setStatusFilter('not_found')}
-                  className={`flex items-center gap-1 px-2.5 py-1 text-xs font-semibold rounded-md transition ${
+                  className={`flex items-center gap-1 px-2.5 py-1 text-xs font-semibold rounded-md transition focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0F766E] ${
                     statusFilter === 'not_found'
                       ? 'bg-slate-700 text-white'
-                      : 'text-slate-600 hover:bg-slate-100'
+                      : 'text-slate-700 hover:bg-slate-100'
                   }`}
                 >
-                  <MinusCircle className="h-3 w-3" />
+                  <MinusCircle className="h-3 w-3" aria-hidden="true" />
                   None ({result.summary.not_found_count})
                 </button>
               </div>

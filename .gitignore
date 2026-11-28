@@ -16,6 +16,12 @@ frontend/out/
 frontend/.turbo/
 .npm/
 
+# Test artifacts
+frontend/playwright-report/
+frontend/test-results/
+frontend/screenshots/
+frontend/e2e/screenshots/
+
 # Environment files
 .env
 .env.local

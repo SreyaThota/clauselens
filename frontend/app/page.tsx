@@ -44,7 +44,7 @@ export default function HomePage() {
           <div className="flex flex-col sm:flex-row items-center justify-center gap-3 pt-3">
             <Link
               href="/results/synthetic_06_conflicting_clauses_materials"
-              className="w-full sm:w-auto px-6 py-3 rounded-xl font-bold text-sm bg-[#0D9488] text-white hover:bg-teal-700 transition shadow-xs flex items-center justify-center gap-2"
+              className="w-full sm:w-auto px-6 py-3 rounded-xl font-bold text-sm bg-[#0F766E] text-white hover:bg-teal-800 transition shadow-xs flex items-center justify-center gap-2"
             >
               <span>Try the 20-second trust demo</span>
               <ArrowRight className="h-4 w-4" />
@@ -57,7 +57,7 @@ export default function HomePage() {
             </Link>
           </div>
 
-          <p className="text-xs text-slate-500 pt-1">
+          <p className="text-xs text-slate-600 pt-1">
             18 synthetic contracts, rule-based baseline.
           </p>
         </div>
@@ -65,37 +65,37 @@ export default function HomePage() {
         {/* 3 Big Stat Tiles from latest.json */}
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
           <div className="bg-white p-6 rounded-2xl border border-slate-200 text-center space-y-1">
-            <div className="text-xs font-semibold text-slate-500 uppercase tracking-wider">
+            <div className="text-xs font-semibold text-slate-600 uppercase tracking-wider">
               Accuracy
             </div>
-            <div className="text-4xl sm:text-5xl font-extrabold text-[#0D9488]">
+            <div className="text-4xl sm:text-5xl font-extrabold text-[#0F766E]">
               86.8%
             </div>
-            <div className="text-xs text-slate-600 pt-1">
+            <div className="text-xs text-slate-700 pt-1">
               Exact ground-truth match across 144 fields
             </div>
           </div>
 
           <div className="bg-white p-6 rounded-2xl border border-slate-200 text-center space-y-1">
-            <div className="text-xs font-semibold text-slate-500 uppercase tracking-wider">
+            <div className="text-xs font-semibold text-slate-600 uppercase tracking-wider">
               Grounding
             </div>
-            <div className="text-4xl sm:text-5xl font-extrabold text-[#0D9488]">
+            <div className="text-4xl sm:text-5xl font-extrabold text-[#0F766E]">
               100%
             </div>
-            <div className="text-xs text-slate-600 pt-1">
+            <div className="text-xs text-slate-700 pt-1">
               Verbatim source match on cited pages
             </div>
           </div>
 
           <div className="bg-white p-6 rounded-2xl border border-slate-200 text-center space-y-1">
-            <div className="text-xs font-semibold text-slate-500 uppercase tracking-wider">
+            <div className="text-xs font-semibold text-slate-600 uppercase tracking-wider">
               Flagged for review
             </div>
-            <div className="text-4xl sm:text-5xl font-extrabold text-[#D97706]">
+            <div className="text-4xl sm:text-5xl font-extrabold text-amber-700">
               16.7%
             </div>
-            <div className="text-xs text-slate-600 pt-1">
+            <div className="text-xs text-slate-700 pt-1">
               Doubtful or suspicious extractions routed to humans
             </div>
           </div>
@@ -103,7 +103,7 @@ export default function HomePage() {
 
         {/* 4-Step Process Strip */}
         <div className="bg-white rounded-2xl border border-slate-200 p-6">
-          <h2 className="text-xs font-bold uppercase tracking-wider text-slate-500 mb-4 text-center">
+          <h2 className="text-xs font-bold uppercase tracking-wider text-slate-700 mb-4 text-center">
             How Verification Works
           </h2>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
@@ -151,14 +151,14 @@ export default function HomePage() {
 
         {/* Demo Mode Notice */}
         <div className="p-5 rounded-2xl bg-white border border-slate-200 text-center space-y-2">
-          <div className="inline-flex items-center gap-2 text-xs font-semibold text-slate-500">
+          <div className="inline-flex items-center gap-2 text-xs font-semibold text-slate-700">
             <UploadCloud className="h-4 w-4 text-slate-400" />
             <span>Upload Mode</span>
           </div>
           <p className="text-sm font-medium text-[#0F172A]">
             Upload runs on the local backend. This demo uses 18 pre-evaluated contracts.
           </p>
-          <p className="text-xs text-slate-500">
+          <p className="text-xs text-slate-700">
             Select any contract below to test the extraction and grounding pipeline.
           </p>
         </div>
@@ -170,7 +170,7 @@ export default function HomePage() {
               <h2 className="text-lg font-bold text-[#0F172A]">
                 Choose a Pre-Evaluated Contract
               </h2>
-              <p className="text-xs text-slate-500">
+              <p className="text-xs text-slate-700">
                 18 synthetic contracts with frozen ground truth.
               </p>
             </div>
@@ -181,26 +181,26 @@ export default function HomePage() {
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
             {samples.map((sample) => (
-              <div
+              <Link
                 key={sample.id}
-                onClick={() => router.push(`/results/${sample.id}`)}
-                className={`p-5 bg-white rounded-xl border transition cursor-pointer flex flex-col justify-between ${
+                href={`/results/${sample.id}`}
+                className={`p-5 bg-white rounded-xl border transition flex flex-col justify-between group focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0F766E] focus-visible:ring-offset-2 ${
                   sample.id === 'synthetic_06_conflicting_clauses_materials'
-                    ? 'border-[#0D9488] ring-2 ring-teal-100'
+                    ? 'border-[#0F766E] ring-2 ring-teal-100'
                     : 'border-slate-200 hover:border-slate-300 hover:shadow-xs'
                 }`}
               >
                 <div>
                   <div className="flex items-start justify-between gap-2 mb-2">
-                    <span className="text-[11px] font-bold uppercase tracking-wider text-[#0D9488]">
+                    <span className="text-[11px] font-bold uppercase tracking-wider text-[#0F766E]">
                       {sample.category}
                     </span>
-                    <span className="text-[11px] px-2 py-0.5 rounded bg-[#F1F5F9] text-slate-600 font-medium">
+                    <span className="text-[11px] px-2 py-0.5 rounded bg-[#F1F5F9] text-slate-700 font-medium">
                       {sample.num_pages} {sample.num_pages === 1 ? 'Page' : 'Pages'}
                     </span>
                   </div>
 
-                  <h3 className="text-sm font-bold text-[#0F172A] mb-2">
+                  <h3 className="text-sm font-bold text-[#0F172A] mb-2 group-hover:text-[#0F766E] transition">
                     {sample.name}
                   </h3>
 
@@ -211,32 +211,32 @@ export default function HomePage() {
 
                 <div className="pt-3 border-t border-slate-100 flex items-center justify-between text-xs">
                   <div className="flex items-center gap-2">
-                    <span className="flex items-center gap-1 text-[#0D9488] font-semibold text-[11px]">
-                      <CheckCircle2 className="h-3 w-3" />
+                    <span className="flex items-center gap-1 text-[#0F766E] font-semibold text-[11px]">
+                      <CheckCircle2 className="h-3 w-3" aria-hidden="true" />
                       {sample.verified_count} Verified
                     </span>
                     {sample.needs_review_count > 0 && (
-                      <span className="flex items-center gap-1 text-[#D97706] bg-amber-50 border border-amber-300 px-1.5 py-0.5 rounded font-bold text-[11px]">
-                        <AlertTriangle className="h-3 w-3 text-[#D97706]" />
+                      <span className="flex items-center gap-1 text-amber-900 bg-amber-50 border border-amber-300 px-1.5 py-0.5 rounded font-bold text-[11px]">
+                        <AlertTriangle className="h-3 w-3 text-[#D97706]" aria-hidden="true" />
                         {sample.needs_review_count} Review
                       </span>
                     )}
                   </div>
 
-                  <span className="flex items-center gap-1 font-semibold text-[#0D9488]">
-                    Inspect <ArrowRight className="h-3.5 w-3.5" />
+                  <span className="flex items-center gap-1 font-semibold text-[#0F766E]">
+                    Inspect <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
                   </span>
                 </div>
-              </div>
+              </Link>
             ))}
           </div>
         </div>
       </main>
 
-      <footer className="border-t border-slate-200 bg-white py-6 mt-16 text-center text-xs text-slate-500">
+      <footer className="border-t border-slate-200 bg-white py-6 mt-16 text-center text-xs text-slate-700">
         <div className="max-w-6xl mx-auto px-4">
           <p className="font-medium text-[#0F172A]">ClauseLens • Contract terms you can verify</p>
-          <p className="mt-1 text-slate-500">
+          <p className="mt-1 text-slate-700">
             18 synthetic contracts, rule-based baseline.
           </p>
         </div>

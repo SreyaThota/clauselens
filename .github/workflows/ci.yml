@@ -35,7 +35,7 @@ jobs:
         run: |
           python eval/run_eval.py
 
-  frontend-build:
+  frontend-e2e:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -55,3 +55,26 @@ jobs:
         working-directory: ./frontend
         run: npm run build
 
+      - name: Install Playwright Chromium with system dependencies
+        working-directory: ./frontend
+        run: npx playwright install --with-deps chromium
+
+      - name: Run Playwright Tests (Main Flow, A11y WCAG 2.1 AA, Keyboard, Visual)
+        working-directory: ./frontend
+        run: npx playwright test
+
+      - name: Upload Playwright Report Artifact
+        uses: actions/upload-artifact@v4
+        if: ${{ !cancelled() }}
+        with:
+          name: playwright-report
+          path: frontend/playwright-report/
+          retention-days: 30
+
+      - name: Upload Visual Regression Screenshots
+        uses: actions/upload-artifact@v4
+        if: ${{ !cancelled() }}
+        with:
+          name: visual-regression-screenshots
+          path: frontend/screenshots/
+          retention-days: 30

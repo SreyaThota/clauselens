@@ -1,5 +1,7 @@
 # ClauseLens
 
+[![CI](https://github.com/SreyaThota/clauselens/actions/workflows/ci.yml/badge.svg)](https://github.com/SreyaThota/clauselens/actions/workflows/ci.yml)
+
 Extracts 8 commercial terms from supplier contracts and checks each one against the page it came from.
 
 ![ClauseLens Trust Demo](docs/img/demo.gif)
@@ -58,6 +60,36 @@ Precision = TP / (TP + FP) is 100.0% on not-found predictions; recall is 44.4%.
 - **Synthetic contracts**: 18 synthetic documents test pipeline edge cases, not production variety.
 - **Rule-based baseline**: Baseline regex and AST parsers cannot resolve complex semantic carve-outs.
 - **LLM evaluation**: LLM comparison pipeline marked not run pending configured API keys.
+
+## Testing
+
+ClauseLens includes automated unit, integration, end-to-end, and visual regression tests:
+
+- **Backend Unit Tests (`pytest`)**: 19 tests covering PyMuPDF text extraction, RapidFuzz verbatim quote grounding ratios, field normalisation rules, and Pydantic schema validation.
+- **E2E User Journey (`Playwright`)**: Tests the primary user flow on Desktop (1440x900) and Mobile (390x844 Pixel 5) — contract picker selection, verification of all 8 commercial terms, source quote highlighting on cited pages, viewer pagination, reviewer approve actions, and evaluation benchmark tables.
+- **Keyboard-Only Navigation**: Validates full keyboard operability (`Tab`, `Enter`, arrow keys) across contract selection, field card activation, citation highlighting, document viewer scrolling, and evaluation page navigation without a mouse.
+- **Visual Regression**: Captures 2x device scale screenshots across desktop and mobile viewports (`frontend/screenshots/`) preserved as GitHub Actions artifacts.
+
+Run tests locally:
+```bash
+# Backend pytest suite
+pytest -v backend/tests
+
+# Frontend Playwright suite (E2E, A11y, Keyboard, Visual)
+cd frontend
+npm run build
+npx playwright test
+```
+
+## Accessibility
+
+ClauseLens adheres to WCAG 2.1 AA accessibility standards:
+
+- **Automated Axe Audits**: Automated `@axe-core/playwright` audits across `/`, `/results/[id]`, and `/eval` run in CI and enforce zero serious or critical accessibility violations.
+- **Screen Reader Support**: Source quotes and highlights use semantic `<mark role="mark" aria-label="Highlighted source citation">` with `.sr-only` start and end boundaries (`[Start of highlighted citation: ...]`). Verification badges include hidden `.sr-only` state announcements.
+- **Non-Color Reliance**: Status indicators and negotiation levers do not rely on color alone; they pair text labels with distinct geometric markers (`CheckCircle2`, `AlertTriangle`, `MinusCircle`, and shape glyphs `▲`, `■`, `●`).
+- **Color Contrast**: All typography and interactive states satisfy WCAG AA contrast ratios (≥ 4.5:1 for standard text) using dark navy `#0F172A`, accessible teal `#0F766E`, and slate `#334155`.
+- **Keyboard Focus Management**: Visible focus rings (`focus-visible:ring-2 focus-visible:ring-[#0F766E]`), logical tab order, and accessible scrollable regions (`role="region"` with `tabIndex={0}`).
 
 ## Run it
 

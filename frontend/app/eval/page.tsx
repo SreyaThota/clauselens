@@ -70,7 +70,7 @@ export default function EvalDashboardPage() {
               <span className="px-2.5 py-0.5 rounded-full text-xs font-bold bg-white text-slate-700 border border-slate-200">
                 Evaluation Benchmark
               </span>
-              <span className="text-xs text-slate-400">18 contracts • 144 fields</span>
+              <span className="text-xs text-slate-700">18 contracts • 144 fields</span>
             </div>
             <h1 className="text-2xl sm:text-3xl font-extrabold text-[#0F172A] tracking-tight">
               Evaluation & Verification Benchmark
@@ -82,11 +82,11 @@ export default function EvalDashboardPage() {
 
           <div className="flex flex-col sm:items-end gap-1.5">
             <div className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white text-slate-800 border border-slate-200 text-xs font-semibold">
-              <Cpu className="h-4 w-4 text-[#0D9488] shrink-0" />
-              <span className="text-slate-500 font-medium">Model:</span>
+              <Cpu className="h-4 w-4 text-[#0F766E] shrink-0" />
+              <span className="text-slate-700 font-medium">Model:</span>
               <span className="font-mono text-[#0F172A] text-[11px] truncate max-w-xs">{report.model_used}</span>
             </div>
-            <span className="text-[11px] text-slate-500">
+            <span className="text-[11px] text-slate-700">
               Deterministic rule-based baseline • No mock numbers
             </span>
           </div>
@@ -106,45 +106,45 @@ export default function EvalDashboardPage() {
         {/* Top Stat Tiles from latest.json */}
         <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-7 gap-3">
           <div className="bg-white p-4 rounded-xl border border-slate-200">
-            <div className="text-xs font-semibold text-slate-500 mb-1">Accuracy</div>
-            <div className="text-2xl font-extrabold text-[#0D9488]">{report.overall_accuracy}%</div>
-            <p className="text-[11px] text-slate-400 mt-0.5">Ground truth</p>
+            <div className="text-xs font-semibold text-slate-700 mb-1">Accuracy</div>
+            <div className="text-2xl font-extrabold text-[#0F766E]">{report.overall_accuracy}%</div>
+            <p className="text-[11px] text-slate-600 mt-0.5">Ground truth</p>
           </div>
 
           <div className="bg-white p-4 rounded-xl border border-slate-200">
-            <div className="text-xs font-semibold text-slate-500 mb-1">Grounding</div>
-            <div className="text-2xl font-extrabold text-[#0D9488]">{report.grounding_rate}%</div>
-            <p className="text-[11px] text-slate-400 mt-0.5">Verbatim check</p>
+            <div className="text-xs font-semibold text-slate-700 mb-1">Grounding</div>
+            <div className="text-2xl font-extrabold text-[#0F766E]">{report.grounding_rate}%</div>
+            <p className="text-[11px] text-slate-600 mt-0.5">Verbatim check</p>
           </div>
 
           <div className="bg-white p-4 rounded-xl border border-slate-200">
-            <div className="text-xs font-semibold text-slate-500 mb-1">NF Precision</div>
-            <div className="text-2xl font-extrabold text-[#0D9488]">{report.not_found_precision}%</div>
-            <p className="text-[11px] text-slate-400 mt-0.5">TP / (TP + FP)</p>
+            <div className="text-xs font-semibold text-slate-700 mb-1">NF Precision</div>
+            <div className="text-2xl font-extrabold text-[#0F766E]">{report.not_found_precision}%</div>
+            <p className="text-[11px] text-slate-600 mt-0.5">TP / (TP + FP)</p>
           </div>
 
           <div className="bg-white p-4 rounded-xl border border-slate-200">
-            <div className="text-xs font-semibold text-slate-500 mb-1">NF Recall</div>
+            <div className="text-xs font-semibold text-slate-700 mb-1">NF Recall</div>
             <div className="text-2xl font-extrabold text-[#0F172A]">{report.not_found_recall}%</div>
-            <p className="text-[11px] text-slate-400 mt-0.5">TP / (TP + FN)</p>
+            <p className="text-[11px] text-slate-600 mt-0.5">TP / (TP + FN)</p>
           </div>
 
           <div className="bg-white p-4 rounded-xl border border-slate-200">
-            <div className="text-xs font-semibold text-slate-500 mb-1">Review Rate</div>
-            <div className="text-2xl font-extrabold text-[#D97706]">{report.review_rate}%</div>
-            <p className="text-[11px] text-slate-400 mt-0.5">Flagged review</p>
+            <div className="text-xs font-semibold text-slate-700 mb-1">Review Rate</div>
+            <div className="text-2xl font-extrabold text-amber-700">{report.review_rate}%</div>
+            <p className="text-[11px] text-slate-600 mt-0.5">Flagged review</p>
           </div>
 
           <div className="bg-white p-4 rounded-xl border border-slate-200">
-            <div className="text-xs font-semibold text-slate-500 mb-1">Latency</div>
-            <div className="text-2xl font-extrabold text-[#0F172A]">{report.avg_latency_ms} <span className="text-xs font-normal text-slate-500">ms</span></div>
-            <p className="text-[11px] text-slate-400 mt-0.5">Execution speed</p>
+            <div className="text-xs font-semibold text-slate-700 mb-1">Latency</div>
+            <div className="text-2xl font-extrabold text-[#0F172A]">{report.avg_latency_ms} <span className="text-xs font-normal text-slate-600">ms</span></div>
+            <p className="text-[11px] text-slate-600 mt-0.5">Execution speed</p>
           </div>
 
           <div className="bg-white p-4 rounded-xl border border-slate-200">
-            <div className="text-xs font-semibold text-slate-500 mb-1">Avg Cost</div>
-            <div className="text-2xl font-extrabold text-[#0D9488]">${report.avg_cost_usd.toFixed(5)}</div>
-            <p className="text-[11px] text-slate-400 mt-0.5">Token cost</p>
+            <div className="text-xs font-semibold text-slate-700 mb-1">Avg Cost</div>
+            <div className="text-2xl font-extrabold text-[#0F766E]">${report.avg_cost_usd.toFixed(5)}</div>
+            <p className="text-[11px] text-slate-600 mt-0.5">Token cost</p>
           </div>
         </div>
 
@@ -152,7 +152,7 @@ export default function EvalDashboardPage() {
         <div className="space-y-4">
           <div className="border-b border-slate-200 pb-3">
             <div className="flex items-center gap-2">
-              <AlertCircle className="h-5 w-5 text-slate-700" />
+              <AlertCircle className="h-5 w-5 text-slate-700" aria-hidden="true" />
               <h2 className="text-lg font-bold text-[#0F172A]">Where it fails</h2>
             </div>
             <p className="text-xs text-slate-600 mt-1">
@@ -172,15 +172,20 @@ export default function EvalDashboardPage() {
                 Unresolved Baseline Edge Cases
               </span>
             </div>
-            <div className="overflow-x-auto">
-              <table className="w-full text-left text-xs">
-                <thead className="bg-[#F1F5F9] border-b border-slate-200 text-slate-600 font-semibold uppercase tracking-wider text-[10px]">
+            <div
+              className="overflow-x-auto focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0F766E] rounded-b-xl"
+              tabIndex={0}
+              role="region"
+              aria-label="Top real misses scrollable table"
+            >
+              <table className="w-full text-left text-xs" aria-label="Top real evaluation misses table">
+                <thead className="bg-[#F1F5F9] border-b border-slate-200 text-slate-700 font-semibold uppercase tracking-wider text-[10px]">
                   <tr>
-                    <th className="px-4 py-3">Contract ID</th>
-                    <th className="px-4 py-3">Field</th>
-                    <th className="px-4 py-3">Expected Ground Truth</th>
-                    <th className="px-4 py-3">Extracted Value</th>
-                    <th className="px-4 py-3">Root Cause Reason</th>
+                    <th scope="col" className="px-4 py-3">Contract ID</th>
+                    <th scope="col" className="px-4 py-3">Field</th>
+                    <th scope="col" className="px-4 py-3">Expected Ground Truth</th>
+                    <th scope="col" className="px-4 py-3">Extracted Value</th>
+                    <th scope="col" className="px-4 py-3">Root Cause Reason</th>
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-slate-100 text-slate-700">
@@ -189,16 +194,16 @@ export default function EvalDashboardPage() {
                       <td className="px-4 py-3 font-mono font-bold text-[#0F172A] text-[11px]">
                         {fc.contract_name.replace('.pdf', '')}
                       </td>
-                      <td className="px-4 py-3 font-mono font-semibold text-[#0D9488]">
+                      <td className="px-4 py-3 font-mono font-semibold text-[#0F766E]">
                         {fc.field_name}
                       </td>
                       <td className="px-4 py-3 font-semibold text-[#0F172A]">
                         {fc.expected}
                       </td>
-                      <td className="px-4 py-3 font-mono text-slate-600 font-semibold">
+                      <td className="px-4 py-3 font-mono text-slate-700 font-semibold">
                         {fc.extracted}
                       </td>
-                      <td className="px-4 py-3 text-slate-600 text-xs">
+                      <td className="px-4 py-3 text-slate-700 text-xs">
                         <span className="font-bold text-[#0F172A]">{fc.category}: </span>
                         {fc.explanation}
                       </td>
@@ -214,62 +219,67 @@ export default function EvalDashboardPage() {
         <div className="bg-white rounded-xl border border-slate-200 overflow-hidden">
           <div className="px-6 py-4 border-b border-slate-200 bg-slate-50 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
             <div>
-              <h3 className="text-sm font-bold text-[#0F172A]">Baseline vs. LLM Pipeline Comparison</h3>
-              <p className="text-xs text-slate-500">Benchmark comparison on identical 18-contract ground-truth evaluation set</p>
+              <h2 className="text-sm font-bold text-[#0F172A]">Baseline vs. LLM Pipeline Comparison</h2>
+              <p className="text-xs text-slate-600">Benchmark comparison on identical 18-contract ground-truth evaluation set</p>
             </div>
             <span className="text-xs font-semibold px-2.5 py-1 rounded-full bg-white text-slate-700 border border-slate-200 self-start sm:self-auto">
               Pipeline Comparison
             </span>
           </div>
 
-          <div className="overflow-x-auto">
-            <table className="w-full text-left text-xs">
-              <thead className="bg-[#F1F5F9] border-b border-slate-200 text-slate-600 font-semibold uppercase tracking-wider text-[10px]">
+          <div
+            className="overflow-x-auto focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0F766E] rounded-b-xl"
+            tabIndex={0}
+            role="region"
+            aria-label="Baseline vs LLM pipeline comparison scrollable table"
+          >
+            <table className="w-full text-left text-xs" aria-label="Baseline vs LLM pipeline comparison table">
+              <thead className="bg-[#F1F5F9] border-b border-slate-200 text-slate-700 font-semibold uppercase tracking-wider text-[10px]">
                 <tr>
-                  <th className="px-6 py-3">Extraction Engine</th>
-                  <th className="px-6 py-3">Overall Accuracy</th>
-                  <th className="px-6 py-3">Grounding Rate</th>
-                  <th className="px-6 py-3">Not-Found Precision</th>
-                  <th className="px-6 py-3">Not-Found Recall</th>
-                  <th className="px-6 py-3">Review Rate</th>
-                  <th className="px-6 py-3">Avg Latency</th>
-                  <th className="px-6 py-3">Cost / Doc</th>
-                  <th className="px-6 py-3">Status</th>
+                  <th scope="col" className="px-6 py-3">Extraction Engine</th>
+                  <th scope="col" className="px-6 py-3">Overall Accuracy</th>
+                  <th scope="col" className="px-6 py-3">Grounding Rate</th>
+                  <th scope="col" className="px-6 py-3">Not-Found Precision</th>
+                  <th scope="col" className="px-6 py-3">Not-Found Recall</th>
+                  <th scope="col" className="px-6 py-3">Review Rate</th>
+                  <th scope="col" className="px-6 py-3">Avg Latency</th>
+                  <th scope="col" className="px-6 py-3">Cost / Doc</th>
+                  <th scope="col" className="px-6 py-3">Status</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-slate-100 text-slate-700">
                 <tr className="hover:bg-slate-50 transition">
                   <td className="px-6 py-3.5">
                     <span className="font-bold text-[#0F172A] block">Deterministic Rule-Based Baseline</span>
-                    <span className="text-[10px] text-slate-400">Offline Regex & AST Extractor</span>
+                    <span className="text-[10px] text-slate-600">Offline Regex & AST Extractor</span>
                   </td>
-                  <td className="px-6 py-3.5 font-bold text-[#0D9488]">{report.overall_accuracy}%</td>
-                  <td className="px-6 py-3.5 font-semibold text-[#0D9488]">{report.grounding_rate}%</td>
-                  <td className="px-6 py-3.5 font-semibold text-[#0D9488]">{report.not_found_precision}%</td>
+                  <td className="px-6 py-3.5 font-bold text-[#0F766E]">{report.overall_accuracy}%</td>
+                  <td className="px-6 py-3.5 font-semibold text-[#0F766E]">{report.grounding_rate}%</td>
+                  <td className="px-6 py-3.5 font-semibold text-[#0F766E]">{report.not_found_precision}%</td>
                   <td className="px-6 py-3.5 font-semibold text-[#0F172A]">{report.not_found_recall}%</td>
-                  <td className="px-6 py-3.5 font-semibold text-[#D97706]">{report.review_rate}%</td>
+                  <td className="px-6 py-3.5 font-semibold text-amber-700">{report.review_rate}%</td>
                   <td className="px-6 py-3.5 font-mono text-slate-800">{report.avg_latency_ms} ms</td>
                   <td className="px-6 py-3.5 font-mono text-slate-800">${report.avg_cost_usd.toFixed(5)}</td>
                   <td className="px-6 py-3.5">
-                    <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-teal-50 text-[#0D9488] border border-teal-200">
+                    <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-teal-50 text-teal-800 border border-teal-300">
                       Evaluated (18/18 docs)
                     </span>
                   </td>
                 </tr>
                 <tr className="hover:bg-slate-50 transition bg-slate-50/50">
                   <td className="px-6 py-3.5">
-                    <span className="font-bold text-slate-600 block">LLM Pipeline</span>
-                    <span className="text-[10px] text-slate-400">Google Gemini / OpenAI (Structured Output)</span>
+                    <span className="font-bold text-slate-700 block">LLM Pipeline</span>
+                    <span className="text-[10px] text-slate-600">Google Gemini / OpenAI (Structured Output)</span>
                   </td>
-                  <td className="px-6 py-3.5 text-slate-400 font-mono italic">—</td>
-                  <td className="px-6 py-3.5 text-slate-400 font-mono italic">—</td>
-                  <td className="px-6 py-3.5 text-slate-400 font-mono italic">—</td>
-                  <td className="px-6 py-3.5 text-slate-400 font-mono italic">—</td>
-                  <td className="px-6 py-3.5 text-slate-400 font-mono italic">—</td>
-                  <td className="px-6 py-3.5 text-slate-400 font-mono italic">—</td>
-                  <td className="px-6 py-3.5 text-slate-400 font-mono italic">—</td>
+                  <td className="px-6 py-3.5 text-slate-600 font-mono italic">—</td>
+                  <td className="px-6 py-3.5 text-slate-600 font-mono italic">—</td>
+                  <td className="px-6 py-3.5 text-slate-600 font-mono italic">—</td>
+                  <td className="px-6 py-3.5 text-slate-600 font-mono italic">—</td>
+                  <td className="px-6 py-3.5 text-slate-600 font-mono italic">—</td>
+                  <td className="px-6 py-3.5 text-slate-600 font-mono italic">—</td>
+                  <td className="px-6 py-3.5 text-slate-600 font-mono italic">—</td>
                   <td className="px-6 py-3.5">
-                    <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-slate-100 text-slate-500 border border-slate-200">
+                    <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-slate-100 text-slate-700 border border-slate-300">
                       not run (no API key configured)
                     </span>
                   </td>
@@ -282,22 +292,27 @@ export default function EvalDashboardPage() {
         {/* Detailed Per-Field Performance Breakdown */}
         <div className="bg-white rounded-xl border border-slate-200 overflow-hidden">
           <div className="px-6 py-4 border-b border-slate-200 bg-slate-50 flex items-center justify-between">
-            <h3 className="text-sm font-bold text-[#0F172A]">Detailed Field Performance Breakdown</h3>
-            <span className="text-xs text-slate-500 font-medium">18 contracts • 144 field evaluations</span>
+            <h2 className="text-sm font-bold text-[#0F172A]">Detailed Field Performance Breakdown</h2>
+            <span className="text-xs text-slate-600 font-medium">18 contracts • 144 field evaluations</span>
           </div>
 
-          <div className="overflow-x-auto">
-            <table className="w-full text-left text-xs">
-              <thead className="bg-[#F1F5F9] border-b border-slate-200 text-slate-600 font-semibold uppercase tracking-wider text-[10px]">
+          <div
+            className="overflow-x-auto focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0F766E] rounded-b-xl"
+            tabIndex={0}
+            role="region"
+            aria-label="Detailed field performance scrollable table"
+          >
+            <table className="w-full text-left text-xs" aria-label="Per-field metrics breakdown table">
+              <thead className="bg-[#F1F5F9] border-b border-slate-200 text-slate-700 font-semibold uppercase tracking-wider text-[10px]">
                 <tr>
-                  <th className="px-6 py-3">Field Name</th>
-                  <th className="px-6 py-3">Total Evaluated</th>
-                  <th className="px-6 py-3">Correct Normalized</th>
-                  <th className="px-6 py-3">Accuracy</th>
-                  <th className="px-6 py-3">Grounding Rate</th>
-                  <th className="px-6 py-3">NF Precision</th>
-                  <th className="px-6 py-3">NF Recall</th>
-                  <th className="px-6 py-3">Review Rate</th>
+                  <th scope="col" className="px-6 py-3">Field Name</th>
+                  <th scope="col" className="px-6 py-3">Total Evaluated</th>
+                  <th scope="col" className="px-6 py-3">Correct Normalized</th>
+                  <th scope="col" className="px-6 py-3">Accuracy</th>
+                  <th scope="col" className="px-6 py-3">Grounding Rate</th>
+                  <th scope="col" className="px-6 py-3">NF Precision</th>
+                  <th scope="col" className="px-6 py-3">NF Recall</th>
+                  <th scope="col" className="px-6 py-3">Review Rate</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-slate-100 text-slate-700">
@@ -308,10 +323,10 @@ export default function EvalDashboardPage() {
                     </td>
                     <td className="px-6 py-3.5 font-medium">{m.total_samples}</td>
                     <td className="px-6 py-3.5 font-medium text-slate-900">{m.correct_normalized}</td>
-                    <td className="px-6 py-3.5 font-bold text-[#0D9488]">
+                    <td className="px-6 py-3.5 font-bold text-[#0F766E]">
                       {m.accuracy}%
                     </td>
-                    <td className="px-6 py-3.5 font-semibold text-[#0D9488]">
+                    <td className="px-6 py-3.5 font-semibold text-[#0F766E]">
                       {m.grounding_rate}%
                     </td>
                     <td className="px-6 py-3.5 font-medium text-slate-700">
@@ -322,7 +337,7 @@ export default function EvalDashboardPage() {
                     </td>
                     <td className="px-6 py-3.5 font-medium text-slate-700">
                       {m.review_rate > 0 ? (
-                        <span className="text-[#D97706] font-semibold">{m.review_rate}%</span>
+                        <span className="text-amber-800 font-semibold">{m.review_rate}%</span>
                       ) : (
                         <span>0.0%</span>
                       )}
@@ -335,21 +350,28 @@ export default function EvalDashboardPage() {
         </div>
 
         {/* Per-Field Accuracy Chart */}
-        <div className="bg-white p-6 rounded-xl border border-slate-200 space-y-4">
+        <div
+          role="region"
+          aria-label="Per-field accuracy and grounding rate chart"
+          className="bg-white p-6 rounded-xl border border-slate-200 space-y-4"
+        >
           <div className="flex items-center justify-between">
             <div>
               <h2 className="text-base font-bold text-[#0F172A]">Per-Field Accuracy & Grounding Rate (%)</h2>
-              <p className="text-xs text-slate-500">
+              <p className="text-xs text-slate-600">
                 Evaluation agreement against ground truth across all 18 benchmark contracts
+              </p>
+              <p className="sr-only">
+                Bar chart showing accuracy and grounding rate for each of the 8 contract fields. All data is also presented in the Detailed Field Performance Breakdown table above.
               </p>
             </div>
             <div className="flex items-center gap-4 text-xs font-medium">
               <div className="flex items-center gap-1.5">
-                <span className="h-3 w-3 rounded-xs bg-[#0F172A]" />
+                <span className="h-3 w-3 rounded-xs bg-[#0F172A]" aria-hidden="true" />
                 <span>Accuracy</span>
               </div>
               <div className="flex items-center gap-1.5">
-                <span className="h-3 w-3 rounded-xs bg-[#0D9488]" />
+                <span className="h-3 w-3 rounded-xs bg-[#0F766E]" aria-hidden="true" />
                 <span>Grounding Rate</span>
               </div>
             </div>
@@ -372,17 +394,17 @@ export default function EvalDashboardPage() {
                   contentStyle={{ backgroundColor: '#ffffff', borderRadius: '8px', border: '1px solid #e2e8f0', fontSize: '12px' }}
                 />
                 <Bar dataKey="accuracy" fill="#0F172A" radius={[4, 4, 0, 0]} name="Accuracy" />
-                <Bar dataKey="grounding" fill="#0D9488" radius={[4, 4, 0, 0]} name="Grounding Rate" />
+                <Bar dataKey="grounding" fill="#0F766E" radius={[4, 4, 0, 0]} name="Grounding Rate" />
               </BarChart>
             </ResponsiveContainer>
           </div>
         </div>
       </main>
 
-      <footer className="border-t border-slate-200 bg-white py-6 mt-16 text-center text-xs text-slate-500">
+      <footer className="border-t border-slate-200 bg-white py-6 mt-16 text-center text-xs text-slate-700">
         <div className="max-w-6xl mx-auto px-4">
           <p className="font-medium text-[#0F172A]">ClauseLens Evaluation Suite</p>
-          <p className="mt-1 text-slate-500">
+          <p className="mt-1 text-slate-700">
             18 synthetic contracts, rule-based baseline.
           </p>
         </div>

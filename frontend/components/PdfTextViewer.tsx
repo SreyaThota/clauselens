@@ -70,9 +70,14 @@ export default function PdfTextViewer({
             {before}
             <mark
               ref={highlightRef}
-              className="bg-teal-100 text-teal-950 font-medium px-1 py-0.5 rounded border border-teal-300 ring-2 ring-[#0D9488]"
+              tabIndex={0}
+              role="mark"
+              aria-label={`Highlighted source citation: ${match}`}
+              className="bg-teal-100 text-teal-950 font-semibold px-1 py-0.5 rounded border-2 border-dashed border-[#0F766E] ring-2 ring-[#0F766E]/30 underline decoration-2 decoration-[#0F766E] underline-offset-2"
             >
+              <span className="sr-only">[Start of highlighted citation: </span>
               {match}
+              <span className="sr-only"> End of highlighted citation]</span>
             </mark>
             {after}
           </div>
@@ -90,9 +95,14 @@ export default function PdfTextViewer({
         {before}
         <mark
           ref={highlightRef}
-          className="bg-teal-100 text-teal-950 font-medium px-1.5 py-0.5 rounded border border-teal-300 ring-2 ring-[#0D9488]"
+          tabIndex={0}
+          role="mark"
+          aria-label={`Highlighted source citation: ${match}`}
+          className="bg-teal-100 text-teal-950 font-semibold px-1.5 py-0.5 rounded border-2 border-dashed border-[#0F766E] ring-2 ring-[#0F766E]/30 underline decoration-2 decoration-[#0F766E] underline-offset-2"
         >
+          <span className="sr-only">[Start of highlighted citation: </span>
           {match}
+          <span className="sr-only"> End of highlighted citation]</span>
         </mark>
         {after}
       </div>
@@ -104,7 +114,7 @@ export default function PdfTextViewer({
       {/* Document Toolbar */}
       <div className="px-4 py-3 border-b border-slate-200 bg-slate-50 flex items-center justify-between">
         <div className="flex items-center gap-2">
-          <FileText className="h-4 w-4 text-[#0D9488]" />
+          <FileText className="h-4 w-4 text-[#0F766E]" />
           <span className="text-xs font-bold text-[#0F172A] truncate max-w-[200px] sm:max-w-xs">
             {filename}
           </span>
@@ -116,10 +126,11 @@ export default function PdfTextViewer({
             <button
               onClick={() => setCurrentPage((p) => Math.max(1, p - 1))}
               disabled={currentPage <= 1}
-              className="p-1 rounded text-slate-500 hover:text-[#0F172A] disabled:opacity-30 disabled:cursor-not-allowed transition"
+              className="p-1 rounded text-slate-600 hover:text-[#0F172A] disabled:opacity-30 disabled:cursor-not-allowed transition focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0F766E]"
               title="Previous Page"
+              aria-label="Previous Page"
             >
-              <ChevronLeft className="h-3.5 w-3.5" />
+              <ChevronLeft className="h-3.5 w-3.5" aria-hidden="true" />
             </button>
             <span className="text-xs font-semibold px-2 text-[#0F172A]">
               Page {currentPage} of {pages.length}
@@ -127,39 +138,48 @@ export default function PdfTextViewer({
             <button
               onClick={() => setCurrentPage((p) => Math.min(pages.length, p + 1))}
               disabled={currentPage >= pages.length}
-              className="p-1 rounded text-slate-500 hover:text-[#0F172A] disabled:opacity-30 disabled:cursor-not-allowed transition"
+              className="p-1 rounded text-slate-600 hover:text-[#0F172A] disabled:opacity-30 disabled:cursor-not-allowed transition focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0F766E]"
               title="Next Page"
+              aria-label="Next Page"
             >
-              <ChevronRight className="h-3.5 w-3.5" />
+              <ChevronRight className="h-3.5 w-3.5" aria-hidden="true" />
             </button>
           </div>
 
           <button
             onClick={handleCopy}
-            className="p-1.5 rounded-lg border border-slate-200 text-slate-600 hover:text-[#0F172A] hover:bg-slate-100 transition"
+            className="p-1.5 rounded-lg border border-slate-200 text-slate-600 hover:text-[#0F172A] hover:bg-slate-100 transition focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0F766E]"
             title="Copy Page Text"
+            aria-label={copied ? "Page text copied to clipboard" : "Copy Page Text"}
           >
-            {copied ? <Check className="h-3.5 w-3.5 text-[#0D9488]" /> : <Copy className="h-3.5 w-3.5" />}
+            {copied ? <Check className="h-3.5 w-3.5 text-[#0F766E]" aria-hidden="true" /> : <Copy className="h-3.5 w-3.5" aria-hidden="true" />}
           </button>
         </div>
       </div>
 
       {/* Page Content Display */}
-      <div className="flex-1 p-6 overflow-y-auto bg-white">
+      <div
+        tabIndex={0}
+        role="region"
+        aria-label={`Page ${currentPage} content`}
+        className="flex-1 p-6 overflow-y-auto bg-white focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0F766E] focus-visible:ring-inset"
+      >
         {activePageObj ? (
           renderHighlightedContent(activePageObj.text, selectedQuote)
         ) : (
-          <div className="text-center text-xs text-slate-400 py-12">
+          <div className="text-center text-xs text-slate-500 py-12">
             No page text available.
           </div>
         )}
       </div>
 
       {/* Footer info strip */}
-      <div className="px-4 py-2 border-t border-slate-200 bg-slate-50 flex items-center justify-between text-[11px] text-slate-500">
+      <div className="px-4 py-2 border-t border-slate-200 bg-slate-50 flex items-center justify-between text-[11px] text-slate-600">
         <span>Extracted via PyMuPDF</span>
         {selectedQuote ? (
-          <span className="text-[#0D9488] font-semibold">Active Citation Highlighted</span>
+          <span className="text-[#0F766E] font-semibold" aria-live="polite">
+            Active Citation Highlighted
+          </span>
         ) : (
           <span>Click any field to view citation</span>
         )}

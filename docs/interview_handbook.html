@@ -1,0 +1,1205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ClauseLens • Interview & Architectural Visual Guide</title>
+  <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600;700&family=Caveat:wght@600;700&display=swap');
+    
+    :root {
+      --navy: #0F172A;
+      --teal: #0D9488;
+      --slate-bg: #F8FAFC;
+      --amber: #D97706;
+      --rose: #E11D48;
+      --indigo: #4F46E5;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: #F8FAFC;
+      color: #0F172A;
+    }
+
+    .doodle-font {
+      font-family: 'Caveat', cursive;
+    }
+
+    .mono-font {
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    /* Board doodle lines and cards */
+    .board-card {
+      background: #FFFFFF;
+      border: 2px solid #E2E8F0;
+      border-radius: 16px;
+      box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -2px rgba(0, 0, 0, 0.05);
+      transition: all 0.2s ease;
+    }
+
+    .board-card:hover {
+      box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.08);
+      border-color: #CBD5E1;
+    }
+
+    .sticky-note {
+      position: relative;
+      background: #FEF3C7;
+      border: 1px solid #FDE68A;
+      box-shadow: 2px 4px 10px rgba(217, 119, 6, 0.15);
+      transform: rotate(-1deg);
+      transition: transform 0.2s ease;
+    }
+
+    .sticky-note:hover {
+      transform: rotate(0deg) scale(1.02);
+    }
+
+    .sticky-blue {
+      background: #E0E7FF;
+      border: 1px solid #C7D2FE;
+      box-shadow: 2px 4px 10px rgba(79, 70, 229, 0.15);
+      transform: rotate(1.2deg);
+    }
+
+    .sticky-teal {
+      background: #CCFBF1;
+      border: 1px solid #99F6E4;
+      box-shadow: 2px 4px 10px rgba(13, 148, 136, 0.15);
+      transform: rotate(-0.8deg);
+    }
+
+    /* Custom tabs */
+    .tab-btn.active {
+      background-color: #0F172A;
+      color: #FFFFFF;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.2);
+    }
+  </style>
+</head>
+<body class="min-h-screen pb-16">
+
+  <!-- Header Banner -->
+  <header class="bg-[#0F172A] text-white border-b-4 border-[#0D9488] px-6 py-6 sticky top-0 z-50 shadow-md">
+    <div class="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-4">
+      <div class="flex items-center gap-3">
+        <div class="h-11 w-11 rounded-2xl bg-[#0D9488] flex items-center justify-center text-white shadow-inner font-black text-xl">
+          🔍
+        </div>
+        <div>
+          <div class="flex items-center gap-2">
+            <h1 class="text-xl font-extrabold tracking-tight">ClauseLens</h1>
+            <span class="text-[11px] font-bold uppercase tracking-wider bg-teal-900/60 text-teal-300 border border-teal-500/40 px-2 py-0.5 rounded-full">
+              Master Interview Guide
+            </span>
+          </div>
+          <p class="text-xs text-slate-300 mt-0.5">
+            Contract Terms You Can Verify • 18 Synthetic Documents • Code-Level RapidFuzz Grounding
+          </p>
+        </div>
+      </div>
+
+      <!-- Quick Metrics Strip -->
+      <div class="flex items-center gap-2 bg-slate-800/80 border border-slate-700/80 px-3 py-1.5 rounded-xl text-xs">
+        <div class="text-center px-2">
+          <span class="block text-[10px] text-slate-400 font-bold uppercase">Accuracy</span>
+          <span class="font-extrabold text-[#0D9488] text-sm">86.8%</span>
+        </div>
+        <div class="h-6 w-px bg-slate-700"></div>
+        <div class="text-center px-2">
+          <span class="block text-[10px] text-slate-400 font-bold uppercase">Grounding</span>
+          <span class="font-extrabold text-[#0D9488] text-sm">100%</span>
+        </div>
+        <div class="h-6 w-px bg-slate-700"></div>
+        <div class="text-center px-2">
+          <span class="block text-[10px] text-slate-400 font-bold uppercase">Review</span>
+          <span class="font-extrabold text-[#D97706] text-sm">16.7%</span>
+        </div>
+        <div class="h-6 w-px bg-slate-700"></div>
+        <div class="text-center px-2">
+          <span class="block text-[10px] text-slate-400 font-bold uppercase">Speed</span>
+          <span class="font-extrabold text-slate-200 text-sm">2.87 ms</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Navigation Tabs -->
+    <nav class="max-w-7xl mx-auto flex items-center gap-2 overflow-x-auto pt-4 mt-2 border-t border-slate-800 text-xs font-bold scrollbar-none">
+      <button onclick="switchTab('big-picture')" id="tab-big-picture" class="tab-btn active px-3.5 py-1.5 rounded-lg transition whitespace-nowrap">
+        🎯 1. Big Picture & Pitch
+      </button>
+      <button onclick="switchTab('architecture')" id="tab-architecture" class="tab-btn px-3.5 py-1.5 rounded-lg transition text-slate-300 hover:text-white hover:bg-slate-800 whitespace-nowrap">
+        🏗️ 2. Whiteboard Architecture
+      </button>
+      <button onclick="switchTab('metrics')" id="tab-metrics" class="tab-btn px-3.5 py-1.5 rounded-lg transition text-slate-300 hover:text-white hover:bg-slate-800 whitespace-nowrap">
+        📊 3. The 12 Golden Numbers
+      </button>
+      <button onclick="switchTab('failures')" id="tab-failures" class="tab-btn px-3.5 py-1.5 rounded-lg transition text-slate-300 hover:text-white hover:bg-slate-800 whitespace-nowrap">
+        ⚠️ 4. Where It Fails (19 Misses)
+      </button>
+      <button onclick="switchTab('qa')" id="tab-qa" class="tab-btn px-3.5 py-1.5 rounded-lg transition text-slate-300 hover:text-white hover:bg-slate-800 whitespace-nowrap">
+        💬 5. Recruiter & CTO Q&A (25)
+      </button>
+      <button onclick="switchTab('demo')" id="tab-demo" class="tab-btn px-3.5 py-1.5 rounded-lg transition text-slate-300 hover:text-white hover:bg-slate-800 whitespace-nowrap">
+        🎬 6. 60s Demo Script
+      </button>
+      <button onclick="switchTab('traps')" id="tab-traps" class="tab-btn px-3.5 py-1.5 rounded-lg transition text-slate-300 hover:text-white hover:bg-slate-800 whitespace-nowrap">
+        🚫 7. Forbidden Claims
+      </button>
+      <button onclick="switchTab('quiz')" id="tab-quiz" class="tab-btn px-3.5 py-1.5 rounded-lg transition text-amber-300 hover:text-amber-200 hover:bg-slate-800 whitespace-nowrap">
+        🧠 8. Interactive Self-Quiz
+      </button>
+    </nav>
+  </header>
+
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 py-8">
+
+    <!-- ========================================== -->
+    <!-- TAB 1: THE BIG PICTURE & ELEVATOR PITCH -->
+    <!-- ========================================== -->
+    <section id="pane-big-picture" class="space-y-8">
+      
+      <!-- Whiteboard Hero Banner -->
+      <div class="board-card p-6 sm:p-8 bg-gradient-to-br from-white via-slate-50 to-teal-50/30 border-2 border-slate-200">
+        <div class="flex items-center justify-between mb-4">
+          <span class="doodle-font text-2xl text-teal-700 font-bold">✨ What is this project, really?</span>
+          <span class="text-xs font-mono font-semibold bg-teal-100 text-teal-800 px-2.5 py-1 rounded-full">
+            Role: AI/ML Working Student Pitch
+          </span>
+        </div>
+
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-[#0F172A] tracking-tight leading-tight">
+          "A verification-first extraction pipeline for high-stakes commercial terms."
+        </h2>
+
+        <p class="text-sm sm:text-base text-slate-600 mt-2 max-w-4xl leading-relaxed">
+          Standard LLMs hallucinate numbers and quotes in contracts, and humans cannot audit thousands of pages. 
+          ClauseLens introduces an automated <b>Trust Layer</b>: it extracts 8 commercial terms, executes a mathematical RapidFuzz 
+          grounding check against the source page text, and routes ambiguous or ungrounded clauses to human reviewers with one-click verification.
+        </p>
+
+        <!-- Doodle Sticky Notes Strip -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mt-8">
+          <div class="sticky-note p-5 rounded-xl">
+            <div class="text-xs font-bold uppercase tracking-wider text-amber-800 mb-1">The Problem</div>
+            <h3 class="text-base font-bold text-slate-900 mb-2">Silent LLM Hallucinations</h3>
+            <p class="text-xs text-slate-800 leading-relaxed">
+              If an LLM extracts a liability cap as $500,000 when the contract says uncapped gross negligence, the business is exposed to catastrophic risk with zero warning.
+            </p>
+          </div>
+
+          <div class="sticky-teal p-5 rounded-xl">
+            <div class="text-xs font-bold uppercase tracking-wider text-teal-900 mb-1">The Solution</div>
+            <h3 class="text-base font-bold text-slate-900 mb-2">Code-Level Grounding Layer</h3>
+            <p class="text-xs text-slate-800 leading-relaxed">
+              Every extraction must cite a verbatim quote and page. RapidFuzz computes <code class="bg-teal-200/60 px-1 rounded">partial_ratio >= 0.90</code>. If it fails, confidence is capped at &le; 0.40 and routed to human review.
+            </p>
+          </div>
+
+          <div class="sticky-blue p-5 rounded-xl">
+            <div class="text-xs font-bold uppercase tracking-wider text-indigo-900 mb-1">The Proof</div>
+            <h3 class="text-base font-bold text-slate-900 mb-2">Frozen 18-Contract Benchmark</h3>
+            <p class="text-xs text-slate-800 leading-relaxed">
+              Evaluated on 18 synthetic contracts with hand-verified SHA-256 frozen ground truth. Achieves 86.8% accuracy, 100% grounding, and 16.7% review rate at 2.87 ms per doc.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Spoken Pitches Section -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        
+        <!-- 60-Second Spoken Pitch -->
+        <div class="board-card p-6 bg-white border-l-4 border-l-[#0D9488]">
+          <div class="flex items-center justify-between mb-3">
+            <h3 class="text-sm font-bold uppercase tracking-wider text-[#0D9488]">🎤 60-Second In-Person Spoken Pitch</h3>
+            <span class="text-xs font-mono text-slate-500">142 words • ~55 seconds</span>
+          </div>
+          <div class="p-4 bg-slate-50 rounded-xl border border-slate-200 text-sm text-slate-800 italic leading-relaxed space-y-2">
+            <p>
+              "In commercial procurement, extracting terms like liability caps or payment deadlines with standard LLMs fails silently because models hallucinate ungrounded values and teams can't audit every output.
+            </p>
+            <p>
+              I built <b>ClauseLens</b>, an auditable contract extraction pipeline with a code-level verification layer. The pipeline extracts eight commercial terms from supplier PDF agreements, but before any value is accepted, a verbatim grounding check matches the cited source quote against the document text using RapidFuzz. If the quote isn't on the page, or if a clause is extracted as 'none found' while related keywords exist, the trust layer overrides confidence to 35% and routes it to a human reviewer with a highlighted quote.
+            </p>
+            <p>
+              On an evaluation dataset of 18 synthetic contracts with frozen ground truth, the baseline achieved 86.8% accuracy, 100% grounding, and 100% precision on not-found clauses, processing documents in 2.87 milliseconds."
+            </p>
+          </div>
+        </div>
+
+        <!-- 20-Second High-Impact Hook -->
+        <div class="board-card p-6 bg-white border-l-4 border-l-[#0F172A]">
+          <div class="flex items-center justify-between mb-3">
+            <h3 class="text-sm font-bold uppercase tracking-wider text-[#0F172A]">⚡ 20-Second Elevator Hook</h3>
+            <span class="text-xs font-mono text-slate-500">48 words • ~18 seconds</span>
+          </div>
+          <div class="p-4 bg-slate-50 rounded-xl border border-slate-200 text-sm text-slate-800 italic leading-relaxed space-y-2">
+            <p class="font-medium text-slate-900 text-base">
+              "I built ClauseLens to eliminate hallucinated commercial terms in contracts.
+            </p>
+            <p>
+              It extracts 8 commercial terms, verifies every value against the source page using code-level fuzzy string matching, and automatically routes ungrounded or ambiguous clauses to human reviewers with one-click verification. It runs an auditable evaluation benchmark with zero mock data."
+            </p>
+          </div>
+
+          <div class="mt-4 p-3 bg-amber-50 rounded-lg border border-amber-200 text-xs text-amber-900">
+            <span class="font-bold">💡 What to emphasize when speaking:</span> You are an AI master's student who understands that real-world AI is about <i>system integrity</i>, <i>evaluation harnesses</i>, and <i>human-in-the-loop guardrails</i>, not just raw prompting.
+          </div>
+        </div>
+
+      </div>
+
+    </section>
+
+    <!-- ========================================== -->
+    <!-- TAB 2: WHITEBOARD ARCHITECTURE -->
+    <!-- ========================================== -->
+    <section id="pane-architecture" class="space-y-8 hidden">
+      <div class="board-card p-6 sm:p-8 bg-white">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-200 pb-4 mb-6">
+          <div>
+            <h2 class="text-xl font-extrabold text-[#0F172A]">System Architecture & Technical Choices</h2>
+            <p class="text-xs text-slate-500 mt-1">8 interconnected pipeline components with engineering trade-offs.</p>
+          </div>
+          <span class="doodle-font text-xl text-teal-700 font-bold self-start sm:self-auto">
+            ✎ Draw this on a whiteboard!
+          </span>
+        </div>
+
+        <!-- Visual Flow Strip -->
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-4 mb-8">
+          <div class="p-4 rounded-xl bg-slate-50 border-2 border-slate-200 flex flex-col justify-between">
+            <div>
+              <div class="text-[10px] font-bold text-slate-400 uppercase">Step 1 • Ingestion</div>
+              <h3 class="text-sm font-bold text-[#0F172A] mt-1">PyMuPDF Text Parsing</h3>
+              <p class="text-xs text-slate-600 mt-2">
+                Extracts digital text layers page-by-page into typed <code class="mono-font text-[11px]">PageText</code> schemas.
+              </p>
+            </div>
+            <div class="mt-4 text-[11px] font-mono text-teal-700 bg-teal-50 p-2 rounded border border-teal-200">
+              extractor.py#L12
+            </div>
+          </div>
+
+          <div class="p-4 rounded-xl bg-slate-50 border-2 border-slate-200 flex flex-col justify-between">
+            <div>
+              <div class="text-[10px] font-bold text-slate-400 uppercase">Step 2 • Extraction</div>
+              <h3 class="text-sm font-bold text-[#0F172A] mt-1">Baseline Regex / AST</h3>
+              <p class="text-xs text-slate-600 mt-2">
+                Extracts raw candidate text, source sentence quote, cited page number, and initial model confidence.
+              </p>
+            </div>
+            <div class="mt-4 text-[11px] font-mono text-teal-700 bg-teal-50 p-2 rounded border border-teal-200">
+              demo_fallback.py#L18
+            </div>
+          </div>
+
+          <div class="p-4 rounded-xl bg-teal-50/60 border-2 border-teal-300 flex flex-col justify-between">
+            <div>
+              <div class="text-[10px] font-bold text-teal-800 uppercase">Step 3 • Trust Layer</div>
+              <h3 class="text-sm font-bold text-teal-950 mt-1">RapidFuzz Grounding Check</h3>
+              <p class="text-xs text-slate-700 mt-2">
+                Validates verbatim quote on page (<code class="mono-font text-[10px]">&ge; 0.90</code>). Detects wrong pages, hallucinations, and suspicious omissions.
+              </p>
+            </div>
+            <div class="mt-4 text-[11px] font-mono text-teal-800 bg-teal-100 p-2 rounded border border-teal-300">
+              grounding.py#L15
+            </div>
+          </div>
+
+          <div class="p-4 rounded-xl bg-slate-50 border-2 border-slate-200 flex flex-col justify-between">
+            <div>
+              <div class="text-[10px] font-bold text-slate-400 uppercase">Step 4 • Delivery</div>
+              <h3 class="text-sm font-bold text-[#0F172A] mt-1">Next.js UI & Review</h3>
+              <p class="text-xs text-slate-600 mt-2">
+                Auto-verifies grounded fields (<code class="mono-font text-[10px]">&ge; 0.75</code>) and routes ungrounded fields to human queue with 1-click approval.
+              </p>
+            </div>
+            <div class="mt-4 text-[11px] font-mono text-teal-700 bg-teal-50 p-2 rounded border border-teal-200">
+              FieldCard.tsx#L36
+            </div>
+          </div>
+        </div>
+
+        <!-- 8 Architectural Decisions Table -->
+        <div class="overflow-x-auto">
+          <table class="w-full text-left text-xs">
+            <thead class="bg-slate-100 text-slate-700 font-bold uppercase tracking-wider text-[10px]">
+              <tr>
+                <th class="px-4 py-3 rounded-l-lg">Component</th>
+                <th class="px-4 py-3">Implementation</th>
+                <th class="px-6 py-3">Why This Choice? (The ML Engineering Rationale)</th>
+                <th class="px-4 py-3 rounded-r-lg">File Citation</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-100 text-slate-700">
+              <tr class="hover:bg-slate-50">
+                <td class="px-4 py-3.5 font-bold text-[#0F172A]">1. PDF Parsing</td>
+                <td class="px-4 py-3.5 font-mono text-slate-600">PyMuPDF (fitz)</td>
+                <td class="px-6 py-3.5">Sub-millisecond text extraction per page without OCR overhead. Assumes digital PDF text layer.</td>
+                <td class="px-4 py-3.5 font-mono text-teal-700">extractor.py#L12</td>
+              </tr>
+              <tr class="hover:bg-slate-50">
+                <td class="px-4 py-3.5 font-bold text-[#0F172A]">2. Extraction Engine</td>
+                <td class="px-4 py-3.5 font-mono text-slate-600">Regex & Pattern AST</td>
+                <td class="px-6 py-3.5">Deterministic, offline, zero-cost baseline. Establishes the floor before deploying expensive LLM tokens.</td>
+                <td class="px-4 py-3.5 font-mono text-teal-700">demo_fallback.py#L18</td>
+              </tr>
+              <tr class="hover:bg-slate-50">
+                <td class="px-4 py-3.5 font-bold text-[#0F172A]">3. Normalization</td>
+                <td class="px-4 py-3.5 font-mono text-slate-600">Field Dispatcher</td>
+                <td class="px-6 py-3.5">Converts chaotic text (e.g., German <i>Zahlungsziel 45 Tage</i>, European <i>5.000</i> dots) to strict typed schemas.</td>
+                <td class="px-4 py-3.5 font-mono text-teal-700">normalizer.py#L259</td>
+              </tr>
+              <tr class="hover:bg-slate-50 bg-teal-50/30">
+                <td class="px-4 py-3.5 font-bold text-teal-900">4. Grounding Check</td>
+                <td class="px-4 py-3.5 font-mono text-teal-800">RapidFuzz partial_ratio</td>
+                <td class="px-6 py-3.5 font-medium text-teal-950">Validates cited quote on cited page with ratio &ge; 0.90. Detects hallucinated quotes and hallucinated page citations.</td>
+                <td class="px-4 py-3.5 font-mono text-teal-700">grounding.py#L15</td>
+              </tr>
+              <tr class="hover:bg-slate-50">
+                <td class="px-4 py-3.5 font-bold text-[#0F172A]">5. Confidence Cap</td>
+                <td class="px-4 py-3.5 font-mono text-slate-600">min(conf, 0.40)</td>
+                <td class="px-6 py-3.5">Strict safety ceiling: if grounding check fails, confidence is forcibly reduced to &le; 0.40 so it cannot auto-verify.</td>
+                <td class="px-4 py-3.5 font-mono text-teal-700">runner.py#L146</td>
+              </tr>
+              <tr class="hover:bg-slate-50">
+                <td class="px-4 py-3.5 font-bold text-[#0F172A]">6. Needs-Review Rule</td>
+                <td class="px-4 py-3.5 font-mono text-slate-600">threshold &lt; 0.75</td>
+                <td class="px-6 py-3.5">High-confidence items auto-verify; lower confidence clauses route to human queue with highlighted page viewer.</td>
+                <td class="px-4 py-3.5 font-mono text-teal-700">runner.py#L148</td>
+              </tr>
+              <tr class="hover:bg-slate-50 bg-amber-50/30">
+                <td class="px-4 py-3.5 font-bold text-amber-900">7. Suspicious Not-Found</td>
+                <td class="px-4 py-3.5 font-mono text-amber-800">Keyword Scanner</td>
+                <td class="px-6 py-3.5 font-medium text-amber-950">If extractor says 'none found' but text has related keywords, flags 'needs_review' (conf 0.35) to prevent silent omissions.</td>
+                <td class="px-4 py-3.5 font-mono text-teal-700">runner.py#L32</td>
+              </tr>
+              <tr class="hover:bg-slate-50">
+                <td class="px-4 py-3.5 font-bold text-[#0F172A]">8. Next.js Demo Mode</td>
+                <td class="px-4 py-3.5 font-mono text-slate-600">output: 'export'</td>
+                <td class="px-6 py-3.5">Pre-renders 18 contracts to static HTML on GitHub Pages, giving reviewers instant zero-server responsiveness.</td>
+                <td class="px-4 py-3.5 font-mono text-teal-700">next.config.ts#L4</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================== -->
+    <!-- TAB 3: THE 12 GOLDEN NUMBERS -->
+    <!-- ========================================== -->
+    <section id="pane-metrics" class="space-y-8 hidden">
+      <div class="board-card p-6 sm:p-8 bg-white">
+        <div class="flex items-center justify-between border-b border-slate-200 pb-4 mb-6">
+          <div>
+            <h2 class="text-xl font-extrabold text-[#0F172A]">The 12 Numbers You Must Remember</h2>
+            <p class="text-xs text-slate-500 mt-1">Every number backed by verified data from <code class="mono-font">eval/results/latest.json</code>.</p>
+          </div>
+          <span class="text-xs font-mono font-semibold px-3 py-1 rounded-full bg-slate-100 text-slate-700 border border-slate-200">
+            Cheat Sheet Mode
+          </span>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+          
+          <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200 space-y-1">
+            <span class="text-xs font-bold uppercase tracking-wider text-slate-500">1. Total Documents</span>
+            <div class="text-3xl font-extrabold text-[#0F172A]">18 Contracts</div>
+            <p class="text-xs text-slate-600">Synthetic agreements across IT, Logistics, Hardware, and Professional Services.</p>
+            <div class="pt-2 text-[11px] font-mono text-teal-700">latest.json#L3</div>
+          </div>
+
+          <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200 space-y-1">
+            <span class="text-xs font-bold uppercase tracking-wider text-slate-500">2. Evaluated Fields</span>
+            <div class="text-3xl font-extrabold text-[#0F172A]">144 Fields</div>
+            <p class="text-xs text-slate-600">18 contracts × 8 commercial fields hand-verified and frozen with SHA-256 hashes.</p>
+            <div class="pt-2 text-[11px] font-mono text-teal-700">latest.json#L15</div>
+          </div>
+
+          <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200 space-y-1">
+            <span class="text-xs font-bold uppercase tracking-wider text-slate-500">3. Target Schema</span>
+            <div class="text-3xl font-extrabold text-[#0F172A]">8 Terms</div>
+            <p class="text-xs text-slate-600">Payment terms, liability cap, governing law, term, renewal, notice, price, volume.</p>
+            <div class="pt-2 text-[11px] font-mono text-teal-700">runner.py#L20</div>
+          </div>
+
+          <div class="p-5 rounded-2xl bg-teal-50/50 border border-teal-200 space-y-1">
+            <span class="text-xs font-bold uppercase tracking-wider text-teal-800">4. Overall Accuracy</span>
+            <div class="text-3xl font-extrabold text-[#0D9488]">86.8%</div>
+            <p class="text-xs text-slate-700">125 out of 144 fields exactly match hand-written ground truth after normalization.</p>
+            <div class="pt-2 text-[11px] font-mono text-teal-800">latest.json#L5</div>
+          </div>
+
+          <div class="p-5 rounded-2xl bg-teal-50/50 border border-teal-200 space-y-1">
+            <span class="text-xs font-bold uppercase tracking-wider text-teal-800">5. Grounding Rate</span>
+            <div class="text-3xl font-extrabold text-[#0D9488]">100.0%</div>
+            <p class="text-xs text-slate-700">100% of cited quotes verify against page text with RapidFuzz score &ge; 0.90.</p>
+            <div class="pt-2 text-[11px] font-mono text-teal-800">latest.json#L6</div>
+          </div>
+
+          <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200 space-y-1">
+            <span class="text-xs font-bold uppercase tracking-wider text-slate-500">6. Grounding Threshold</span>
+            <div class="text-3xl font-extrabold text-[#0F172A]">0.90</div>
+            <p class="text-xs text-slate-600">RapidFuzz partial ratio similarity threshold required for verbatim verification.</p>
+            <div class="pt-2 text-[11px] font-mono text-teal-700">grounding.py#L15</div>
+          </div>
+
+          <div class="p-5 rounded-2xl bg-amber-50/60 border border-amber-200 space-y-1">
+            <span class="text-xs font-bold uppercase tracking-wider text-amber-800">7. Human Review Rate</span>
+            <div class="text-3xl font-extrabold text-[#D97706]">16.7%</div>
+            <p class="text-xs text-slate-700">24 of 144 fields routed to human review queue (confidence &lt; 0.75 or suspicious keyword).</p>
+            <div class="pt-2 text-[11px] font-mono text-amber-800">latest.json#L9</div>
+          </div>
+
+          <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200 space-y-1">
+            <span class="text-xs font-bold uppercase tracking-wider text-slate-500">8. Confidence Floor</span>
+            <div class="text-3xl font-extrabold text-[#0F172A]">&le; 0.40</div>
+            <p class="text-xs text-slate-600">Enforced confidence ceiling whenever an extraction fails the grounding check.</p>
+            <div class="pt-2 text-[11px] font-mono text-teal-700">runner.py#L146</div>
+          </div>
+
+          <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200 space-y-1">
+            <span class="text-xs font-bold uppercase tracking-wider text-slate-500">9. Auto-Verify Threshold</span>
+            <div class="text-3xl font-extrabold text-[#0F172A]">&ge; 0.75</div>
+            <p class="text-xs text-slate-600">Extractions with confidence &ge; 0.75 and verified grounding pass straight-through.</p>
+            <div class="pt-2 text-[11px] font-mono text-teal-700">runner.py#L148</div>
+          </div>
+
+          <div class="p-5 rounded-2xl bg-teal-50/50 border border-teal-200 space-y-1">
+            <span class="text-xs font-bold uppercase tracking-wider text-teal-800">10. Not-Found Precision</span>
+            <div class="text-3xl font-extrabold text-[#0D9488]">100.0%</div>
+            <p class="text-xs text-slate-700">TP / (TP + FP) = 4 / 4. When the system says a term is absent, it is 100% truly absent.</p>
+            <div class="pt-2 text-[11px] font-mono text-teal-800">latest.json#L7</div>
+          </div>
+
+          <div class="p-5 rounded-2xl bg-amber-50/60 border border-amber-200 space-y-1">
+            <span class="text-xs font-bold uppercase tracking-wider text-amber-800">11. Not-Found Recall</span>
+            <div class="text-3xl font-extrabold text-[#D97706]">44.4%</div>
+            <p class="text-xs text-slate-700">Deliberately dropped: 5 missing fields routed to human review because related text existed.</p>
+            <div class="pt-2 text-[11px] font-mono text-amber-800">latest.json#L8</div>
+          </div>
+
+          <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200 space-y-1">
+            <span class="text-xs font-bold uppercase tracking-wider text-slate-500">12. Latency & Cost</span>
+            <div class="text-3xl font-extrabold text-[#0F172A]">2.87 ms / $0</div>
+            <p class="text-xs text-slate-600">Real measured wall-clock execution time and real offline API token cost.</p>
+            <div class="pt-2 text-[11px] font-mono text-teal-700">latest.json#L10-L11</div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================== -->
+    <!-- TAB 4: WHERE IT FAILS (19 REAL MISSES) -->
+    <!-- ========================================== -->
+    <section id="pane-failures" class="space-y-8 hidden">
+      <div class="board-card p-6 sm:p-8 bg-white">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-200 pb-4 mb-6">
+          <div>
+            <h2 class="text-xl font-extrabold text-[#0F172A]">Where It Fails (The 19 Real Failure Modes)</h2>
+            <p class="text-xs text-slate-500 mt-1">Honest technical breakdown of where the deterministic baseline reaches its boundaries.</p>
+          </div>
+          <span class="text-xs font-mono font-bold bg-rose-50 text-rose-700 border border-rose-200 px-2.5 py-1 rounded-full self-start sm:self-auto">
+            19 Misses / 144 Fields = 86.8% Accuracy
+          </span>
+        </div>
+
+        <!-- The Top 5 Anchor Failures -->
+        <div class="mb-6">
+          <h3 class="text-xs font-bold uppercase tracking-wider text-slate-500 mb-3">Top 5 Primary Failure Cases to Explain</h3>
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+            
+            <div class="p-4 rounded-xl border border-slate-200 bg-slate-50 space-y-2">
+              <div class="flex items-center justify-between text-xs font-bold">
+                <span class="mono-font text-[#0F172A]">synthetic_13</span>
+                <span class="text-rose-700 bg-rose-50 border border-rose-200 px-2 py-0.5 rounded text-[10px]">FAIL-02</span>
+              </div>
+              <div class="text-xs">
+                <span class="text-slate-400">Field:</span> <code class="mono-font font-bold">liability_cap</code>
+              </div>
+              <div class="text-xs bg-white p-2.5 rounded border border-slate-200 space-y-1">
+                <div><span class="text-slate-400 font-medium">Expected:</span> <span class="font-semibold text-slate-800">uncapped for gross negligence</span></div>
+                <div><span class="text-slate-400 font-medium">Extracted:</span> <span class="font-bold text-rose-700">250,000 EUR</span></div>
+              </div>
+              <p class="text-[11px] text-slate-600 leading-snug">
+                <b>Root Cause:</b> Section 8.4 gross negligence override ignored in favor of earlier Section 4.1 cap. Multi-clause precedence resolution requires hierarchical AST or LLM reasoning.
+              </p>
+            </div>
+
+            <div class="p-4 rounded-xl border border-slate-200 bg-slate-50 space-y-2">
+              <div class="flex items-center justify-between text-xs font-bold">
+                <span class="mono-font text-[#0F172A]">synthetic_15</span>
+                <span class="text-rose-700 bg-rose-50 border border-rose-200 px-2 py-0.5 rounded text-[10px]">FAIL-09</span>
+              </div>
+              <div class="text-xs">
+                <span class="text-slate-400">Field:</span> <code class="mono-font font-bold">governing_law</code>
+              </div>
+              <div class="text-xs bg-white p-2.5 rounded border border-slate-200 space-y-1">
+                <div><span class="text-slate-400 font-medium">Expected:</span> <span class="font-semibold text-slate-800">Germany</span></div>
+                <div><span class="text-slate-400 font-medium">Extracted:</span> <span class="font-bold text-rose-700">none found</span></div>
+              </div>
+              <p class="text-[11px] text-slate-600 leading-snug">
+                <b>Root Cause:</b> Clause split across sentences; courts of London forum clashed with German substantive law. Regex failed to decouple substantive law from procedural jurisdiction.
+              </p>
+            </div>
+
+            <div class="p-4 rounded-xl border border-slate-200 bg-slate-50 space-y-2">
+              <div class="flex items-center justify-between text-xs font-bold">
+                <span class="mono-font text-[#0F172A]">synthetic_16</span>
+                <span class="text-rose-700 bg-rose-50 border border-rose-200 px-2 py-0.5 rounded text-[10px]">FAIL-12</span>
+              </div>
+              <div class="text-xs">
+                <span class="text-slate-400">Field:</span> <code class="mono-font font-bold">volume_commitment</code>
+              </div>
+              <div class="text-xs bg-white p-2.5 rounded border border-slate-200 space-y-1">
+                <div><span class="text-slate-400 font-medium">Expected:</span> <span class="font-semibold text-slate-800">between 4,000 and 6,000</span></div>
+                <div><span class="text-slate-400 font-medium">Extracted:</span> <span class="font-bold text-rose-700">none found</span></div>
+              </div>
+              <p class="text-[11px] text-slate-600 leading-snug">
+                <b>Root Cause:</b> Stated in words (<i>five thousand</i>) with range (<i>between 4.000 and 6.000</i>). Digit regex failed. Needs interval data types <code class="mono-font">[min, max]</code>.
+              </p>
+            </div>
+
+            <div class="p-4 rounded-xl border border-slate-200 bg-slate-50 space-y-2">
+              <div class="flex items-center justify-between text-xs font-bold">
+                <span class="mono-font text-[#0F172A]">synthetic_17</span>
+                <span class="text-rose-700 bg-rose-50 border border-rose-200 px-2 py-0.5 rounded text-[10px]">FAIL-14</span>
+              </div>
+              <div class="text-xs">
+                <span class="text-slate-400">Field:</span> <code class="mono-font font-bold">auto_renewal</code>
+              </div>
+              <div class="text-xs bg-white p-2.5 rounded border border-slate-200 space-y-1">
+                <div><span class="text-slate-400 font-medium">Expected:</span> <span class="font-semibold text-slate-800">conditional (first term opt-in)</span></div>
+                <div><span class="text-slate-400 font-medium">Extracted:</span> <span class="font-bold text-rose-700">none found</span></div>
+              </div>
+              <p class="text-[11px] text-slate-600 leading-snug">
+                <b>Root Cause:</b> Conditional renewal exception (<i>except in first term</i>) unparsed by boolean renewal regex. Requires structured qualifier condition schemas.
+              </p>
+            </div>
+
+            <div class="p-4 rounded-xl border border-slate-200 bg-slate-50 space-y-2">
+              <div class="flex items-center justify-between text-xs font-bold">
+                <span class="mono-font text-[#0F172A]">synthetic_18</span>
+                <span class="text-rose-700 bg-rose-50 border border-rose-200 px-2 py-0.5 rounded text-[10px]">FAIL-17, 18, 19</span>
+              </div>
+              <div class="text-xs">
+                <span class="text-slate-400">Field:</span> <code class="mono-font font-bold">sparse letter agreement</code>
+              </div>
+              <div class="text-xs bg-white p-2.5 rounded border border-slate-200 space-y-1">
+                <div><span class="text-slate-400 font-medium">Expected:</span> <span class="font-semibold text-slate-800">12mo term, 30d notice, NY law</span></div>
+                <div><span class="text-slate-400 font-medium">Extracted:</span> <span class="font-bold text-rose-700">none found (all 3)</span></div>
+              </div>
+              <p class="text-[11px] text-slate-600 leading-snug">
+                <b>Root Cause:</b> Informal letter agreement without numbered section headers (*"Section 9: Termination"*). Section-reliant regex completely bypassed text body.
+              </p>
+            </div>
+
+            <div class="p-4 rounded-xl border border-slate-200 bg-slate-50 space-y-2">
+              <div class="flex items-center justify-between text-xs font-bold">
+                <span class="mono-font text-[#0F172A]">synthetic_14</span>
+                <span class="text-rose-700 bg-rose-50 border border-rose-200 px-2 py-0.5 rounded text-[10px]">FAIL-03 to 07</span>
+              </div>
+              <div class="text-xs">
+                <span class="text-slate-400">Field:</span> <code class="mono-font font-bold">annex agreement</code>
+              </div>
+              <div class="text-xs bg-white p-2.5 rounded border border-slate-200 space-y-1">
+                <div><span class="text-slate-400 font-medium">Expected:</span> <span class="font-semibold text-slate-800">Term, renewal, notice, cap, law</span></div>
+                <div><span class="text-slate-400 font-medium">Extracted:</span> <span class="font-bold text-rose-700">none found</span></div>
+              </div>
+              <p class="text-[11px] text-slate-600 leading-snug">
+                <b>Root Cause:</b> Informal language embedded in engineering framework schedule. Requires multi-page cross-referencing and contextual attention.
+              </p>
+            </div>
+
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ========================================== -->
+    <!-- TAB 5: RECRUITER & CTO Q&A (25 QUESTIONS) -->
+    <!-- ========================================== -->
+    <section id="pane-qa" class="space-y-6 hidden">
+      <div class="board-card p-6 sm:p-8 bg-white">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-200 pb-4 mb-6">
+          <div>
+            <h2 class="text-xl font-extrabold text-[#0F172A]">25 Core Questions & Spoken Answers</h2>
+            <p class="text-xs text-slate-500 mt-1">Categorized for Founder (Business) and CTO (Architecture & ML).</p>
+          </div>
+          <!-- Filter search box -->
+          <input
+            type="text"
+            id="qa-search"
+            onkeyup="filterQA()"
+            placeholder="Search questions (e.g. synthetic, hallucination, cost)..."
+            class="px-3.5 py-1.5 text-xs rounded-xl border border-slate-300 focus:outline-none focus:border-[#0D9488] w-full sm:w-72"
+          />
+        </div>
+
+        <div id="qa-list" class="space-y-4">
+
+          <!-- SECTION: FOUNDER / BUSINESS -->
+          <div class="pt-2 pb-1 text-xs font-bold uppercase tracking-wider text-teal-800 border-b border-teal-200">
+            Part A: Business & Founder Questions
+          </div>
+
+          <div class="qa-item border border-slate-200 rounded-xl p-4 hover:border-slate-300 transition">
+            <h4 class="text-sm font-bold text-[#0F172A] flex items-center justify-between cursor-pointer" onclick="toggleQA(this)">
+              <span>1. What business problem does ClauseLens solve?</span>
+              <span class="text-slate-400 text-xs">▼</span>
+            </h4>
+            <div class="qa-answer text-xs text-slate-700 mt-2.5 pt-2 border-t border-slate-100 leading-relaxed">
+              "Procurement and legal teams spend hours manually auditing supplier agreements to find renewal dates, fee caps, and termination penalties. ClauseLens automates this extraction while providing code-level citations, so reviewers only inspect flagged, doubtful clauses instead of reading every page."
+            </div>
+          </div>
+
+          <div class="qa-item border border-slate-200 rounded-xl p-4 hover:border-slate-300 transition">
+            <h4 class="text-sm font-bold text-[#0F172A] flex items-center justify-between cursor-pointer" onclick="toggleQA(this)">
+              <span>2. Why should a business trust this over ChatGPT or general LLMs?</span>
+              <span class="text-slate-400 text-xs">▼</span>
+            </h4>
+            <div class="qa-answer text-xs text-slate-700 mt-2.5 pt-2 border-t border-slate-100 leading-relaxed">
+              "ChatGPT hallucinates plausible-sounding numbers and quotes that don't exist in the document. ClauseLens runs an independent RapidFuzz verification check that mathematically verifies the quote is on the cited page, forcing confidence down to 35% and flagging the item if it's not."
+            </div>
+          </div>
+
+          <div class="qa-item border border-slate-200 rounded-xl p-4 hover:border-slate-300 transition">
+            <h4 class="text-sm font-bold text-[#0F172A] flex items-center justify-between cursor-pointer" onclick="toggleQA(this)">
+              <span>3. What is the business impact of the 16.7% review rate?</span>
+              <span class="text-slate-400 text-xs">▼</span>
+            </h4>
+            <div class="qa-answer text-xs text-slate-700 mt-2.5 pt-2 border-t border-slate-100 leading-relaxed">
+              "It means over 83% of commercial terms can be processed straight through with 100% verified grounding. Reviewers only spend time on the 16.7% of clauses that contain ambiguities, conflicting terms, or unnumbered exceptions."
+            </div>
+          </div>
+
+          <div class="qa-item border border-slate-200 rounded-xl p-4 hover:border-slate-300 transition">
+            <h4 class="text-sm font-bold text-[#0F172A] flex items-center justify-between cursor-pointer" onclick="toggleQA(this)">
+              <span>4. How does this fit into enterprise procurement workflows?</span>
+              <span class="text-slate-400 text-xs">▼</span>
+            </h4>
+            <div class="qa-answer text-xs text-slate-700 mt-2.5 pt-2 border-t border-slate-100 leading-relaxed">
+              "Procurement teams ingest hundreds of vendor agreements into ERP systems like SAP Ariba or Coupa. ClauseLens acts as the ingestion trust layer, populating structured terms with audit links directly back to the contract page."
+            </div>
+          </div>
+
+          <div class="qa-item border border-slate-200 rounded-xl p-4 hover:border-slate-300 transition">
+            <h4 class="text-sm font-bold text-[#0F172A] flex items-center justify-between cursor-pointer" onclick="toggleQA(this)">
+              <span>5. How does this apply to logistics contracts?</span>
+              <span class="text-slate-400 text-xs">▼</span>
+            </h4>
+            <div class="qa-answer text-xs text-slate-700 mt-2.5 pt-2 border-t border-slate-100 leading-relaxed">
+              "Logistics agreements feature complex volume commitments, fuel index price adjustments, and short payment terms. ClauseLens normalizes international phrasing like German <i>Zahlungsziel</i> and indexation clauses into structured parameters."
+            </div>
+          </div>
+
+          <div class="qa-item border border-slate-200 rounded-xl p-4 hover:border-slate-300 transition">
+            <h4 class="text-sm font-bold text-[#0F172A] flex items-center justify-between cursor-pointer" onclick="toggleQA(this)">
+              <span>6. How would you monetize or productize this?</span>
+              <span class="text-slate-400 text-xs">▼</span>
+            </h4>
+            <div class="qa-answer text-xs text-slate-700 mt-2.5 pt-2 border-t border-slate-100 leading-relaxed">
+              "As an API charged per document processed, or an enterprise seat license for procurement operations, offering an audit-ready compliance trail that reduces vendor contract review cycle times from days to seconds."
+            </div>
+          </div>
+
+          <div class="qa-item border border-slate-200 rounded-xl p-4 hover:border-slate-300 transition">
+            <h4 class="text-sm font-bold text-[#0F172A] flex items-center justify-between cursor-pointer" onclick="toggleQA(this)">
+              <span>7. What is the business risk of an extraction mistake?</span>
+              <span class="text-slate-400 text-xs">▼</span>
+            </h4>
+            <div class="qa-answer text-xs text-slate-700 mt-2.5 pt-2 border-t border-slate-100 leading-relaxed">
+              "A missed auto-renewal locks a company into an unwanted multi-year contract, and an unparsed liability cap exposes the business to uncapped damages. That's why our system is designed to deliberately flag suspicious clauses for human review rather than guessing."
+            </div>
+          </div>
+
+          <div class="qa-item border border-slate-200 rounded-xl p-4 hover:border-slate-300 transition">
+            <h4 class="text-sm font-bold text-[#0F172A] flex items-center justify-between cursor-pointer" onclick="toggleQA(this)">
+              <span>8. Why synthetic data instead of real commercial contracts?</span>
+              <span class="text-slate-400 text-xs">▼</span>
+            </h4>
+            <div class="qa-answer text-xs text-slate-700 mt-2.5 pt-2 border-t border-slate-100 leading-relaxed">
+              "Real vendor contracts are protected by NDAs and contain confidential pricing. Synthetic contracts allowed us to deliberately engineer hard adversarial edge cases—like contradictory overrides and split governing law—with hand-verified, frozen ground truth."
+            </div>
+          </div>
+
+          <div class="qa-item border border-slate-200 rounded-xl p-4 hover:border-slate-300 transition">
+            <h4 class="text-sm font-bold text-[#0F172A] flex items-center justify-between cursor-pointer" onclick="toggleQA(this)">
+              <span>9. How much does it cost to run?</span>
+              <span class="text-slate-400 text-xs">▼</span>
+            </h4>
+            <div class="qa-answer text-xs text-slate-700 mt-2.5 pt-2 border-t border-slate-100 leading-relaxed">
+              "The deterministic baseline costs exactly $0.00000 per document at 2.87 milliseconds. When using Gemini 2.0 Flash, token cost is estimated at less than half a cent per document."
+            </div>
+          </div>
+
+          <div class="qa-item border border-slate-200 rounded-xl p-4 hover:border-slate-300 transition">
+            <h4 class="text-sm font-bold text-[#0F172A] flex items-center justify-between cursor-pointer" onclick="toggleQA(this)">
+              <span>10. Can a non-technical user use this interface?</span>
+              <span class="text-slate-400 text-xs">▼</span>
+            </h4>
+            <div class="qa-answer text-xs text-slate-700 mt-2.5 pt-2 border-t border-slate-100 leading-relaxed">
+              "Yes. The Next.js frontend highlights the exact text on the document page when you click any field, and provides simple 'Approve' and 'Correct' buttons for human sign-off."
+            </div>
+          </div>
+
+          <div class="qa-item border border-slate-200 rounded-xl p-4 hover:border-slate-300 transition">
+            <h4 class="text-sm font-bold text-[#0F172A] flex items-center justify-between cursor-pointer" onclick="toggleQA(this)">
+              <span>11. How does this integrate into legal tech?</span>
+              <span class="text-slate-400 text-xs">▼</span>
+            </h4>
+            <div class="qa-answer text-xs text-slate-700 mt-2.5 pt-2 border-t border-slate-100 leading-relaxed">
+              "Legal tech tools often act as black boxes. ClauseLens provides transparent failure modes and an open evaluation benchmark, which legal teams require before adopting automation."
+            </div>
+          </div>
+
+          <div class="qa-item border border-slate-200 rounded-xl p-4 hover:border-slate-300 transition">
+            <h4 class="text-sm font-bold text-[#0F172A] flex items-center justify-between cursor-pointer" onclick="toggleQA(this)">
+              <span>12. How would you scale this to 100,000 contracts a month?</span>
+              <span class="text-slate-400 text-xs">▼</span>
+            </h4>
+            <div class="qa-answer text-xs text-slate-700 mt-2.5 pt-2 border-t border-slate-100 leading-relaxed">
+              "The FastAPI backend is stateless and containerized with Docker. We can run workers behind a Celery or Redis queue, processing documents asynchronously with horizontal autoscaling."
+            </div>
+          </div>
+
+          <!-- SECTION: CTO / ARCHITECTURE & ML -->
+          <div class="pt-4 pb-1 text-xs font-bold uppercase tracking-wider text-indigo-800 border-b border-indigo-200">
+            Part B: Technical & CTO Questions
+          </div>
+
+          <div class="qa-item border border-slate-200 rounded-xl p-4 hover:border-slate-300 transition">
+            <h4 class="text-sm font-bold text-[#0F172A] flex items-center justify-between cursor-pointer" onclick="toggleQA(this)">
+              <span>13. Why did you use a rule-based baseline instead of going straight to an LLM?</span>
+              <span class="text-slate-400 text-xs">▼</span>
+            </h4>
+            <div class="qa-answer text-xs text-slate-700 mt-2.5 pt-2 border-t border-slate-100 leading-relaxed">
+              "In ML engineering, you need a deterministic benchmark to measure whether an LLM actually adds value over regex and heuristics. Our baseline achieves 86.8% accuracy at 2.87 ms, giving us an exact baseline for latency, cost, and failure modes before spending money on LLM calls."
+            </div>
+          </div>
+
+          <div class="qa-item border border-slate-200 rounded-xl p-4 hover:border-slate-300 transition">
+            <h4 class="text-sm font-bold text-[#0F172A] flex items-center justify-between cursor-pointer" onclick="toggleQA(this)">
+              <span>14. Is 86.8% accuracy considered good for this problem?</span>
+              <span class="text-slate-400 text-xs">▼</span>
+            </h4>
+            <div class="qa-answer text-xs text-slate-700 mt-2.5 pt-2 border-t border-slate-100 leading-relaxed">
+              "For a regex baseline on adversarial contracts with contradictory overrides and annexes, 86.8% is strong. More importantly, 100% of the accepted extractions are grounded, meaning the system never invents facts—it only misses complex semantic edge cases."
+            </div>
+          </div>
+
+          <div class="qa-item border border-slate-200 rounded-xl p-4 hover:border-slate-300 transition">
+            <h4 class="text-sm font-bold text-[#0F172A] flex items-center justify-between cursor-pointer" onclick="toggleQA(this)">
+              <span>15. How exactly does your grounding check prevent hallucinations?</span>
+              <span class="text-slate-400 text-xs">▼</span>
+            </h4>
+            <div class="qa-answer text-xs text-slate-700 mt-2.5 pt-2 border-t border-slate-100 leading-relaxed">
+              "In <code class='mono-font'>backend/app/pipeline/grounding.py#L15</code>, we normalize whitespace and compute a RapidFuzz partial_ratio between the cited quote and the page text. If the score is below 0.90, confidence is capped at &le; 0.40 and status is forced to needs_review."
+            </div>
+          </div>
+
+          <div class="qa-item border border-slate-200 rounded-xl p-4 hover:border-slate-300 transition">
+            <h4 class="text-sm font-bold text-[#0F172A] flex items-center justify-between cursor-pointer" onclick="toggleQA(this)">
+              <span>16. Why use RapidFuzz partial ratio instead of exact string matching?</span>
+              <span class="text-slate-400 text-xs">▼</span>
+            </h4>
+            <div class="qa-answer text-xs text-slate-700 mt-2.5 pt-2 border-t border-slate-100 leading-relaxed">
+              "PDF text extraction often introduces subtle whitespace differences, line breaks, or hyphenation. Exact substring matching produces false negative rejections on real quotes, whereas RapidFuzz with a 0.90 threshold handles PDF extraction artifacts robustly."
+            </div>
+          </div>
+
+          <div class="qa-item border border-slate-200 rounded-xl p-4 hover:border-slate-300 transition">
+            <h4 class="text-sm font-bold text-[#0F172A] flex items-center justify-between cursor-pointer" onclick="toggleQA(this)">
+              <span>17. What happens if an LLM hallucinates a correct quote but cites the wrong page?</span>
+              <span class="text-slate-400 text-xs">▼</span>
+            </h4>
+            <div class="qa-answer text-xs text-slate-700 mt-2.5 pt-2 border-t border-slate-100 leading-relaxed">
+              "In <code class='mono-font'>grounding.py#L68-L84</code>, if the quote fails on the cited page, we search all other pages. If it matches another page, we flag it with a specific warning: 'Quote cited on page X, but found on page Y' and set status to needs_review."
+            </div>
+          </div>
+
+          <div class="qa-item border border-slate-200 rounded-xl p-4 hover:border-slate-300 transition">
+            <h4 class="text-sm font-bold text-[#0F172A] flex items-center justify-between cursor-pointer" onclick="toggleQA(this)">
+              <span>18. Why did your not-found recall drop to 44.4%?</span>
+              <span class="text-slate-400 text-xs">▼</span>
+            </h4>
+            <div class="qa-answer text-xs text-slate-700 mt-2.5 pt-2 border-t border-slate-100 leading-relaxed">
+              "Because of our suspicious not-found rule in <code class='mono-font'>runner.py#L98</code>. When a field extracts as 'none found' but related keywords exist in text, we convert it from a silent 'not found' to 'needs review'. In the confusion matrix, those 5 cases become false negatives for the not-found class, dropping recall to 44.4% while maintaining 100% precision."
+            </div>
+          </div>
+
+          <div class="qa-item border border-slate-200 rounded-xl p-4 hover:border-slate-300 transition">
+            <h4 class="text-sm font-bold text-[#0F172A] flex items-center justify-between cursor-pointer" onclick="toggleQA(this)">
+              <span>19. How do you handle multi-page agreements where terms are in an Annex?</span>
+              <span class="text-slate-400 text-xs">▼</span>
+            </h4>
+            <div class="qa-answer text-xs text-slate-700 mt-2.5 pt-2 border-t border-slate-100 leading-relaxed">
+              "PyMuPDF extracts all pages into structured PageText objects (<code class='mono-font'>schemas.py#L35</code>). Our normalizer scans across all pages. However, as shown in FAIL-02, complex multi-clause precedence across pages requires an LLM or hierarchical AST to resolve overrides."
+            </div>
+          </div>
+
+          <div class="qa-item border border-slate-200 rounded-xl p-4 hover:border-slate-300 transition">
+            <h4 class="text-sm font-bold text-[#0F172A] flex items-center justify-between cursor-pointer" onclick="toggleQA(this)">
+              <span>20. How would an LLM fix the 19 failures in latest.json?</span>
+              <span class="text-slate-400 text-xs">▼</span>
+            </h4>
+            <div class="qa-answer text-xs text-slate-700 mt-2.5 pt-2 border-t border-slate-100 leading-relaxed">
+              "The 19 misses are semantic: contradictory overrides (FAIL-02), words and numeric ranges (FAIL-12), and split-clause governing laws (FAIL-09). An LLM with structured JSON output natively handles verbal quantities and understands clause precedence like 'Notwithstanding Section 4.1'."
+            </div>
+          </div>
+
+          <div class="qa-item border border-slate-200 rounded-xl p-4 hover:border-slate-300 transition">
+            <h4 class="text-sm font-bold text-[#0F172A] flex items-center justify-between cursor-pointer" onclick="toggleQA(this)">
+              <span>21. How do you ensure structured outputs from an LLM?</span>
+              <span class="text-slate-400 text-xs">▼</span>
+            </h4>
+            <div class="qa-answer text-xs text-slate-700 mt-2.5 pt-2 border-t border-slate-100 leading-relaxed">
+              "In <code class='mono-font'>schemas.py#L40</code>, we define Pydantic v2 schemas (<code class='mono-font'>RawLLMExtraction</code>) with field constraints, which we pass to Gemini or OpenAI via their structured outputs / tool-calling API."
+            </div>
+          </div>
+
+          <div class="qa-item border border-slate-200 rounded-xl p-4 hover:border-slate-300 transition">
+            <h4 class="text-sm font-bold text-[#0F172A] flex items-center justify-between cursor-pointer" onclick="toggleQA(this)">
+              <span>22. What happens if a contract is a scanned image with no text layer?</span>
+              <span class="text-slate-400 text-xs">▼</span>
+            </h4>
+            <div class="qa-answer text-xs text-slate-700 mt-2.5 pt-2 border-t border-slate-100 leading-relaxed">
+              "Right now, PyMuPDF returns an empty string. The next architectural milestone is adding an OCR fallback pipeline using Tesseract or Docling when character count per page is near zero."
+            </div>
+          </div>
+
+          <div class="qa-item border border-slate-200 rounded-xl p-4 hover:border-slate-300 transition">
+            <h4 class="text-sm font-bold text-[#0F172A] flex items-center justify-between cursor-pointer" onclick="toggleQA(this)">
+              <span>23. How do you prevent data leaks when sending contracts to an LLM API?</span>
+              <span class="text-slate-400 text-xs">▼</span>
+            </h4>
+            <div class="qa-answer text-xs text-slate-700 mt-2.5 pt-2 border-t border-slate-100 leading-relaxed">
+              "In enterprise environments, you use zero-data-retention API agreements (e.g. Google Cloud Vertex AI or Azure OpenAI) or host self-hosted open models like Llama 3 on private VPC infrastructure."
+            </div>
+          </div>
+
+          <div class="qa-item border border-slate-200 rounded-xl p-4 hover:border-slate-300 transition">
+            <h4 class="text-sm font-bold text-[#0F172A] flex items-center justify-between cursor-pointer" onclick="toggleQA(this)">
+              <span>24. Why Next.js static export for the demo instead of SSR?</span>
+              <span class="text-slate-400 text-xs">▼</span>
+            </h4>
+            <div class="qa-answer text-xs text-slate-700 mt-2.5 pt-2 border-t border-slate-100 leading-relaxed">
+              "To make the demo instant, zero-cost, and immune to server crashes or API quota limits on GitHub Pages. We pre-render all 18 contracts into static HTML via <code class='mono-font'>generateStaticParams()</code> while keeping full interactive quote highlighting and client-side review actions."
+            </div>
+          </div>
+
+          <div class="qa-item border border-slate-200 rounded-xl p-4 hover:border-slate-300 transition">
+            <h4 class="text-sm font-bold text-[#0F172A] flex items-center justify-between cursor-pointer" onclick="toggleQA(this)">
+              <span>25. Why do you want a working student role in AI/ML?</span>
+              <span class="text-slate-400 text-xs">▼</span>
+            </h4>
+            <div class="qa-answer text-xs text-slate-700 mt-2.5 pt-2 border-t border-slate-100 leading-relaxed">
+              "I want to work on production ML pipelines where evaluation, data integrity, and hallucination guardrails matter. Projects like ClauseLens show that I don't just prompt models—I build verification layers, design benchmarks, and understand the trade-offs between heuristics and LLMs."
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================== -->
+    <!-- TAB 6: 60-SECOND LIVE DEMO SCRIPT -->
+    <!-- ========================================== -->
+    <section id="pane-demo" class="space-y-8 hidden">
+      <div class="board-card p-6 sm:p-8 bg-white">
+        <div class="flex items-center justify-between border-b border-slate-200 pb-4 mb-6">
+          <div>
+            <h2 class="text-xl font-extrabold text-[#0F172A]">60-Second Live Demo Walkthrough</h2>
+            <p class="text-xs text-slate-500 mt-1">What to click and what to say during an interview screen share.</p>
+          </div>
+          <span class="text-xs font-mono font-bold bg-teal-50 text-teal-800 border border-teal-200 px-3 py-1 rounded-full">
+            Live URL: sreyathota.github.io/clauselens/
+          </span>
+        </div>
+
+        <div class="space-y-4">
+          
+          <div class="p-4 rounded-xl border border-slate-200 bg-slate-50 flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
+            <div class="space-y-1">
+              <span class="px-2 py-0.5 rounded text-[10px] font-bold bg-[#0F172A] text-white">0:00 - 0:15 • Home View</span>
+              <h4 class="text-sm font-bold text-[#0F172A]">1. The Big Numbers & The Claim</h4>
+              <p class="text-xs text-slate-600 italic">
+                "ClauseLens is a commercial contract extraction pipeline with a code-level verification layer. It extracts 8 commercial terms from supplier PDFs, but instead of trusting LLM outputs blindly, it checks every single extraction against the page text."
+              </p>
+            </div>
+            <div class="text-xs font-semibold text-teal-700 shrink-0">Click: Keep on Home `/`</div>
+          </div>
+
+          <div class="p-4 rounded-xl border border-slate-200 bg-teal-50/40 border-teal-200 flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
+            <div class="space-y-1">
+              <span class="px-2 py-0.5 rounded text-[10px] font-bold bg-[#0D9488] text-white">0:15 - 0:35 • Trust Demo</span>
+              <h4 class="text-sm font-bold text-teal-950">2. The 20-Second Trust Demo (`synthetic_06`)</h4>
+              <p class="text-xs text-slate-700 italic">
+                "Here is a materials supply agreement with conflicting clauses. The liability cap extracted as 'uncapped' with a low confidence score of 38% and a red 'Needs Review' flag. When I click it, the viewer instantly jumps to Page 3 and highlights the verbatim quote: 'Notwithstanding Section 3.1, Seller liability is unlimited for breach of delivery.' The reviewer can inspect the citation and click 'Approve' or 'Correct' with one click."
+              </p>
+            </div>
+            <div class="text-xs font-semibold text-teal-800 shrink-0">Click: "Try 20s Trust Demo"</div>
+          </div>
+
+          <div class="p-4 rounded-xl border border-slate-200 bg-slate-50 flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
+            <div class="space-y-1">
+              <span class="px-2 py-0.5 rounded text-[10px] font-bold bg-[#0F172A] text-white">0:35 - 0:40 • Action</span>
+              <h4 class="text-sm font-bold text-[#0F172A]">3. Human-in-the-Loop Sign-off</h4>
+              <p class="text-xs text-slate-600 italic">
+                "Notice how the badge turns green, confidence updates to 100%, and the top summary bar updates to 8 of 8 verified."
+              </p>
+            </div>
+            <div class="text-xs font-semibold text-teal-700 shrink-0">Click: "Approve" button</div>
+          </div>
+
+          <div class="p-4 rounded-xl border border-slate-200 bg-slate-50 flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
+            <div class="space-y-1">
+              <span class="px-2 py-0.5 rounded text-[10px] font-bold bg-[#0F172A] text-white">0:40 - 1:00 • Evaluation</span>
+              <h4 class="text-sm font-bold text-[#0F172A]">4. Honest Failure Transparency (`/eval`)</h4>
+              <p class="text-xs text-slate-600 italic">
+                "Finally, our evaluation dashboard runs against 18 synthetic contracts with frozen ground truth. We report 86.8% accuracy, 100% grounding, and we openly show our 19 failure cases in this 'Where it fails' table—showing where the rule baseline hit limits on things like contradictory caps and word-based ranges."
+              </p>
+            </div>
+            <div class="text-xs font-semibold text-teal-700 shrink-0">Click: Top Navbar "Evaluation"</div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================== -->
+    <!-- TAB 7: 5 FORBIDDEN CLAIMS (DO NOT SAY!) -->
+    <!-- ========================================== -->
+    <section id="pane-traps" class="space-y-8 hidden">
+      <div class="board-card p-6 sm:p-8 bg-white border-2 border-rose-200">
+        <div class="flex items-center justify-between border-b border-slate-200 pb-4 mb-6">
+          <div>
+            <h2 class="text-xl font-extrabold text-rose-800">5 Things You Must NEVER Claim</h2>
+            <p class="text-xs text-slate-500 mt-1">Instant red flags in an ML engineering interview. Stay 100% honest.</p>
+          </div>
+          <span class="text-xs font-bold bg-rose-100 text-rose-800 border border-rose-300 px-3 py-1 rounded-full">
+            High Risk Traps
+          </span>
+        </div>
+
+        <div class="space-y-4">
+          
+          <div class="p-4 rounded-xl bg-rose-50 border border-rose-200 space-y-1">
+            <div class="flex items-center gap-2 text-rose-800 font-bold text-sm">
+              <span>❌ Trap 1:</span>
+              <span>"I evaluated Gemini or GPT-4o on all 18 contracts."</span>
+            </div>
+            <p class="text-xs text-slate-700 leading-relaxed">
+              <b>Truth:</b> The LLM row in <code class="mono-font text-[11px]">eval/results/latest.json#L4</code> is explicitly labeled <i>"not run (no API key configured)"</i>. The 86.8% accuracy is the deterministic rule-based baseline. Say: <i>"We established a deterministic baseline first to measure the delta before spending LLM tokens."</i>
+            </p>
+          </div>
+
+          <div class="p-4 rounded-xl bg-rose-50 border border-rose-200 space-y-1">
+            <div class="flex items-center gap-2 text-rose-800 font-bold text-sm">
+              <span>❌ Trap 2:</span>
+              <span>"ClauseLens has zero hallucinations and 100% accuracy."</span>
+            </div>
+            <p class="text-xs text-slate-700 leading-relaxed">
+              <b>Truth:</b> Accuracy is 86.8% (125/144 correct fields). The 100% metric is strictly the <b>grounding rate</b> of cited quotes and <b>not-found precision</b>. Never conflate grounding rate with extraction accuracy.
+            </p>
+          </div>
+
+          <div class="p-4 rounded-xl bg-rose-50 border border-rose-200 space-y-1">
+            <div class="flex items-center gap-2 text-rose-800 font-bold text-sm">
+              <span>❌ Trap 3:</span>
+              <span>"These are real commercial contracts from enterprise clients."</span>
+            </div>
+            <p class="text-xs text-slate-700 leading-relaxed">
+              <b>Truth:</b> They are 18 synthetic agreements generated via ReportLab (<code class="mono-font text-[11px]">data/generate_contracts.py</code>). Say: <i>"They are synthetic contracts specifically engineered with hard adversarial edge cases to test pipeline failure modes."</i>
+            </p>
+          </div>
+
+          <div class="p-4 rounded-xl bg-rose-50 border border-rose-200 space-y-1">
+            <div class="flex items-center gap-2 text-rose-800 font-bold text-sm">
+              <span>❌ Trap 4:</span>
+              <span>"ClauseLens handles paper scans, faxes, and dirty OCR."</span>
+            </div>
+            <p class="text-xs text-slate-700 leading-relaxed">
+              <b>Truth:</b> PyMuPDF extracts digital text layers. If asked about scanned PDFs, say: <i>"Not in repo currently. That is our next milestone using an OCR pipeline like Tesseract or Docling."</i>
+            </p>
+          </div>
+
+          <div class="p-4 rounded-xl bg-rose-50 border border-rose-200 space-y-1">
+            <div class="flex items-center gap-2 text-rose-800 font-bold text-sm">
+              <span>❌ Trap 5:</span>
+              <span>"I trained a proprietary machine learning model from scratch."</span>
+            </div>
+            <p class="text-xs text-slate-700 leading-relaxed">
+              <b>Truth:</b> You designed an end-to-end extraction and grounding verification pipeline, normalizers, evaluation harness, and UI. CTOs respect engineering rigor and evaluation much more than claiming fake model training.
+            </p>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================== -->
+    <!-- TAB 8: INTERACTIVE SELF-QUIZ -->
+    <!-- ========================================== -->
+    <section id="pane-quiz" class="space-y-8 hidden">
+      <div class="board-card p-6 sm:p-8 bg-white border-2 border-teal-200">
+        <div class="flex items-center justify-between border-b border-slate-200 pb-4 mb-6">
+          <div>
+            <h2 class="text-xl font-extrabold text-[#0F172A]">Interactive Interview Practice Quiz</h2>
+            <p class="text-xs text-slate-500 mt-1">Test yourself on the core technical numbers and concepts before tomorrow.</p>
+          </div>
+          <span id="quiz-score" class="text-xs font-mono font-bold bg-teal-50 text-teal-800 border border-teal-200 px-3 py-1 rounded-full">
+            Score: 0 / 5
+          </span>
+        </div>
+
+        <div id="quiz-container" class="space-y-6">
+          
+          <!-- Question 1 -->
+          <div class="p-5 rounded-xl border border-slate-200 bg-slate-50 space-y-3" id="q1-block">
+            <div class="text-xs font-bold text-slate-500 uppercase">Question 1 of 5</div>
+            <h4 class="text-sm font-bold text-[#0F172A]">What is the overall extraction accuracy on the 18 synthetic contracts in latest.json?</h4>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
+              <button onclick="checkAnswer(1, 'A', false)" class="p-3 text-left rounded-lg bg-white border border-slate-200 hover:border-slate-300">A) 94.2%</button>
+              <button onclick="checkAnswer(1, 'B', true)" class="p-3 text-left rounded-lg bg-white border border-slate-200 hover:border-slate-300">B) 86.8% (125 / 144 fields)</button>
+              <button onclick="checkAnswer(1, 'C', false)" class="p-3 text-left rounded-lg bg-white border border-slate-200 hover:border-slate-300">C) 100.0%</button>
+              <button onclick="checkAnswer(1, 'D', false)" class="p-3 text-left rounded-lg bg-white border border-slate-200 hover:border-slate-300">D) 78.5%</button>
+            </div>
+            <div id="q1-feedback" class="hidden text-xs p-2.5 rounded-lg"></div>
+          </div>
+
+          <!-- Question 2 -->
+          <div class="p-5 rounded-xl border border-slate-200 bg-slate-50 space-y-3" id="q2-block">
+            <div class="text-xs font-bold text-slate-500 uppercase">Question 2 of 5</div>
+            <h4 class="text-sm font-bold text-[#0F172A]">Why did Not-Found Recall drop to 44.4% in the evaluation?</h4>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
+              <button onclick="checkAnswer(2, 'A', false)" class="p-3 text-left rounded-lg bg-white border border-slate-200 hover:border-slate-300">A) The extractor failed on all payment terms.</button>
+              <button onclick="checkAnswer(2, 'B', false)" class="p-3 text-left rounded-lg bg-white border border-slate-200 hover:border-slate-300">B) PyMuPDF corrupted page 3 text.</button>
+              <button onclick="checkAnswer(2, 'C', true)" class="p-3 text-left rounded-lg bg-white border border-slate-200 hover:border-slate-300">C) Suspicious not-found rule escalated 5 missing fields to human review.</button>
+              <button onclick="checkAnswer(2, 'D', false)" class="p-3 text-left rounded-lg bg-white border border-slate-200 hover:border-slate-300">D) Model latency exceeded the timeout threshold.</button>
+            </div>
+            <div id="q2-feedback" class="hidden text-xs p-2.5 rounded-lg"></div>
+          </div>
+
+          <!-- Question 3 -->
+          <div class="p-5 rounded-xl border border-slate-200 bg-slate-50 space-y-3" id="q3-block">
+            <div class="text-xs font-bold text-slate-500 uppercase">Question 3 of 5</div>
+            <h4 class="text-sm font-bold text-[#0F172A]">If an extraction fails the RapidFuzz grounding check, what does the Trust Layer do?</h4>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
+              <button onclick="checkAnswer(3, 'A', true)" class="p-3 text-left rounded-lg bg-white border border-slate-200 hover:border-slate-300">A) Sets status to 'needs_review' and caps confidence at &le; 0.40.</button>
+              <button onclick="checkAnswer(3, 'B', false)" class="p-3 text-left rounded-lg bg-white border border-slate-200 hover:border-slate-300">B) Throws a 500 internal server error.</button>
+              <button onclick="checkAnswer(3, 'C', false)" class="p-3 text-left rounded-lg bg-white border border-slate-200 hover:border-slate-300">C) Deletes the document from the database.</button>
+              <button onclick="checkAnswer(3, 'D', false)" class="p-3 text-left rounded-lg bg-white border border-slate-200 hover:border-slate-300">D) Retries the regex 3 times.</button>
+            </div>
+            <div id="q3-feedback" class="hidden text-xs p-2.5 rounded-lg"></div>
+          </div>
+
+          <!-- Question 4 -->
+          <div class="p-5 rounded-xl border border-slate-200 bg-slate-50 space-y-3" id="q4-block">
+            <div class="text-xs font-bold text-slate-500 uppercase">Question 4 of 5</div>
+            <h4 class="text-sm font-bold text-[#0F172A]">What model is currently evaluated in eval/results/latest.json?</h4>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
+              <button onclick="checkAnswer(4, 'A', false)" class="p-3 text-left rounded-lg bg-white border border-slate-200 hover:border-slate-300">A) GPT-4o with fine-tuning</button>
+              <button onclick="checkAnswer(4, 'B', false)" class="p-3 text-left rounded-lg bg-white border border-slate-200 hover:border-slate-300">B) Gemini 1.5 Pro</button>
+              <button onclick="checkAnswer(4, 'C', true)" class="p-3 text-left rounded-lg bg-white border border-slate-200 hover:border-slate-300">C) Deterministic rule-based baseline (offline mode, no API key)</button>
+              <button onclick="checkAnswer(4, 'D', false)" class="p-3 text-left rounded-lg bg-white border border-slate-200 hover:border-slate-300">D) Llama 3 70B</button>
+            </div>
+            <div id="q4-feedback" class="hidden text-xs p-2.5 rounded-lg"></div>
+          </div>
+
+          <!-- Question 5 -->
+          <div class="p-5 rounded-xl border border-slate-200 bg-slate-50 space-y-3" id="q5-block">
+            <div class="text-xs font-bold text-slate-500 uppercase">Question 5 of 5</div>
+            <h4 class="text-sm font-bold text-[#0F172A]">In synthetic_13 (FAIL-02), why did the baseline extract 250,000 EUR instead of 'uncapped for gross negligence'?</h4>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
+              <button onclick="checkAnswer(5, 'A', true)" class="p-3 text-left rounded-lg bg-white border border-slate-200 hover:border-slate-300">A) Section 4.1 cap was matched first; Section 8.4 override required multi-clause precedence reasoning.</button>
+              <button onclick="checkAnswer(5, 'B', false)" class="p-3 text-left rounded-lg bg-white border border-slate-200 hover:border-slate-300">B) Currency normalizer failed on EUR symbol.</button>
+              <button onclick="checkAnswer(5, 'C', false)" class="p-3 text-left rounded-lg bg-white border border-slate-200 hover:border-slate-300">C) Page 3 was unreadable.</button>
+              <button onclick="checkAnswer(5, 'D', false)" class="p-3 text-left rounded-lg bg-white border border-slate-200 hover:border-slate-300">D) Ground truth had an invalid checksum.</button>
+            </div>
+            <div id="q5-feedback" class="hidden text-xs p-2.5 rounded-lg"></div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <script>
+    // Tab switching logic
+    function switchTab(tabId) {
+      const panes = ['big-picture', 'architecture', 'metrics', 'failures', 'qa', 'demo', 'traps', 'quiz'];
+      panes.forEach(p => {
+        const paneEl = document.getElementById('pane-' + p);
+        const tabEl = document.getElementById('tab-' + p);
+        if (paneEl) {
+          paneEl.classList.toggle('hidden', p !== tabId);
+        }
+        if (tabEl) {
+          if (p === tabId) {
+            tabEl.className = 'tab-btn active px-3.5 py-1.5 rounded-lg transition whitespace-nowrap';
+          } else {
+            tabEl.className = 'tab-btn px-3.5 py-1.5 rounded-lg transition text-slate-300 hover:text-white hover:bg-slate-800 whitespace-nowrap';
+          }
+        }
+      });
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // Toggle QA accordion
+    function toggleQA(headerEl) {
+      const answerEl = headerEl.nextElementSibling;
+      const arrowEl = headerEl.querySelector('span:last-child');
+      if (answerEl.classList.contains('hidden')) {
+        answerEl.classList.remove('hidden');
+        arrowEl.textContent = '▲';
+      } else {
+        answerEl.classList.add('hidden');
+        arrowEl.textContent = '▼';
+      }
+    }
+
+    // Search filter for Q&A
+    function filterQA() {
+      const input = document.getElementById('qa-search').value.toLowerCase();
+      const items = document.querySelectorAll('.qa-item');
+      items.forEach(item => {
+        const text = item.innerText.toLowerCase();
+        item.style.display = text.includes(input) ? 'block' : 'none';
+      });
+    }
+
+    // Quiz logic
+    let score = 0;
+    const answered = {};
+
+    function checkAnswer(qNum, choice, isCorrect) {
+      if (answered[qNum]) return;
+      answered[qNum] = true;
+
+      const feedback = document.getElementById('q' + qNum + '-feedback');
+      feedback.classList.remove('hidden');
+
+      if (isCorrect) {
+        score++;
+        feedback.className = 'text-xs p-2.5 rounded-lg bg-teal-50 border border-teal-200 text-teal-800 font-bold';
+        feedback.textContent = '✅ Correct! Exactly as specified in the codebase.';
+      } else {
+        feedback.className = 'text-xs p-2.5 rounded-lg bg-rose-50 border border-rose-200 text-rose-800 font-bold';
+        feedback.textContent = '❌ Incorrect. Review the metrics cheat sheet or failure cases!';
+      }
+
+      document.getElementById('quiz-score').textContent = `Score: ${score} / 5`;
+    }
+  </script>
+</body>
+</html>
